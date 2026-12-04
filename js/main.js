@@ -5,6 +5,7 @@
     var btn = document.querySelector('[data-btn]');
     var main = document.querySelector('.main');
     var sent = false;
+    var step1At = 0;
 
     if (form) {
         form.querySelector('[name="_token"]').value = window.csrfToken || '';
@@ -27,14 +28,15 @@
     if (!btn || !main) return;
 
     btn.addEventListener('click', function () {
-        // Шаг 1: согласие и 18+ -> показываем «Смотреть»
+        // Шаг 1: «Мне есть 18 лет» -> сразу показываем «Смотреть»
         if (!main.classList.contains('main--active')) {
-            main.classList.add('main--checked');
-            setTimeout(function () {
-                main.classList.add('main--active');
-            }, 300);
+            main.classList.add('main--active');
+            step1At = Date.now();
             return;
         }
+
+        // защита от случайного двойного тапа
+        if (Date.now() - step1At < 400) return;
 
         // Шаг 2: переход по ссылке оффера (тест без биллинга)
         if (sent) return;
