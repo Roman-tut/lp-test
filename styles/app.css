@@ -27,7 +27,6 @@ html, body {
     margin: 0 auto;
 }
 
-/* ===== Шапка ===== */
 .header {
     flex-shrink: 0;
     height: 48px;
@@ -51,7 +50,6 @@ html, body {
     font-size: 12px; font-weight: 700;
 }
 
-/* ===== Профиль ===== */
 .profile {
     flex-shrink: 0;
     display: flex;
@@ -90,7 +88,6 @@ html, body {
     white-space: nowrap;
 }
 
-/* ===== Центр ===== */
 .main {
     flex: 1 1 auto;
     min-height: 0;
@@ -159,11 +156,10 @@ html, body {
     background: var(--accent);
 }
 
-/* ===== Кнопка (размер и контраст как в lp107) ===== */
 .cta {
     position: absolute;
     left: 0; right: 0;
-    bottom: 0; /* кнопка прижата к низу плеера, цена — сразу под плеером */
+    bottom: 0;
     z-index: 3;
     display: flex;
     flex-direction: column;
@@ -176,7 +172,7 @@ html, body {
     justify-content: center;
     width: 80%;
     max-width: 400px;
-    height: 19vh;      /* как в согласованных 74/75, лимит правил — 20% */
+    height: 19vh;
     min-height: 64px;
     margin: 0 auto;
     padding: 0 12px;
@@ -242,9 +238,8 @@ html, body {
 
 .button__icon { width: 24px; height: 24px; flex-shrink: 0; }
 
-/* ===== Цена: строго под кнопкой, контрастная плашка ===== */
 .price {
-    /* без плашки: ровный белый фон страницы, контраст ~9.7:1 */
+
     margin-top: 3px;
     color: #444444;
     font-size: 17px;
@@ -255,7 +250,6 @@ html, body {
     flex-shrink: 0;
 }
 
-/* ===== Мета ===== */
 .meta {
     flex-shrink: 0;
     display: flex;
@@ -273,7 +267,6 @@ html, body {
 .ico--eye { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a8a8e' stroke-width='2'%3E%3Cpath d='M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/svg%3E"); }
 .ico--heart { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23ec1367'%3E%3Cpath d='M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z'/%3E%3C/svg%3E"); }
 
-/* ===== Похожие ===== */
 .related {
     flex-shrink: 0;
     display: flex;
@@ -294,7 +287,6 @@ html, body {
     object-position: 50% 25%;
 }
 
-/* ===== Футер ===== */
 .footer {
     flex-shrink: 0;
     padding: 4px 8px 4px;
@@ -307,7 +299,6 @@ html, body {
 }
 .footer a { color: inherit; text-decoration: underline; }
 
-/* ===== Адаптив ===== */
 @media (max-width: 340px) {
     .price { font-size: 15px !important; }
     .agreement__text { font-size: 14px !important; }
@@ -341,14 +332,12 @@ html, body {
 
 .related__item:nth-child(2) img { object-position: 50% 62%; }
 
-/* оригинальный логотип MyMood (из mm65) */
 .logo { align-items: center; }
 .logo__img { height: 26px; width: auto; display: block; }
 
 .meta { padding-top: 10px; justify-content: center; }
 .meta__tags { margin-left: 0; }
 
-/* ===== Иконки плеера по бокам от кнопки (вместо линии просмотра) ===== */
 .side {
     position: absolute;
     bottom: 12px;
@@ -376,6 +365,5 @@ html, body {
     line-height: 1.2;
 }
 
-/* шаг 1 «Мне есть 18 лет» — всегда в одну строку */
 .agreement .button__text { white-space: nowrap; }
 @media (max-width: 340px) { .agreement .button__text { font-size: 21px; } }
