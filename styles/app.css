@@ -62,7 +62,7 @@ html, body {
     width: 40px; height: 40px;
     border-radius: 50%;
     padding: 2px;
-    background: linear-gradient(135deg, #ff8a00, var(--accent), #8a2be2);
+    background: var(--accent);
     flex-shrink: 0;
 }
 .profile__avatar img {
@@ -178,7 +178,7 @@ html, body {
     padding: 0 12px;
     border: 2px solid #000;
     border-radius: 10px;
-    background-color: rgba(102, 102, 102, 0.71);
+    background-color: rgba(102, 102, 102, 0.82);
     color: #fff;
     font-family: Arial, sans-serif;
     cursor: pointer;
