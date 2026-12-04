@@ -2,35 +2,26 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <title>MyMood — портал для взрослых</title>
+    <title>MyMood — закрытые фотосеты 18+</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
     <meta name="format-detection" content="telephone=no">
-    <meta name="theme-color" content="#0e0e10">
+    <meta name="theme-color" content="#0b1f24">
     <link rel="stylesheet" href="styles/app.css">
 </head>
 <body>
 <div class="page">
     <header class="header">
-        <div class="logo">
-            <img class="logo__img" src="assets/images/logo.svg" alt="MyMood">
-            <small class="logo__sub">портал для взрослых</small>
-        </div>
+        <div class="logo"><img class="logo__img" src="assets/images/logo.svg" alt="MyMood"><span>закрытые фотосеты для взрослых</span></div>
         <div class="age">18+</div>
     </header>
 
-    <nav class="tabs">
-        <span class="tab tab--active">Популярное</span>
-        <span class="tab">Новое</span>
-        <span class="tab">Топ-100</span>
-        <span class="tab">На пляже</span>
-    </nav>
-
     <main class="main">
-        <div class="player">
-            <img class="player__img" src="assets/images/main.webp" alt="">
-            <div class="player__top">
-                <span class="badge badge--live">1,2M просмотров</span>
-                <span class="badge">HD</span>
+        <div class="card">
+            <img class="card__img" src="assets/images/main.webp" alt="">
+
+            <div class="card__top">
+                <div class="card__title">Вечеринка у бассейна</div>
+                <div class="card__count">48 фото · 6 видео · <span>VIP</span></div>
             </div>
 
             <div class="cta">
@@ -47,25 +38,14 @@
                 <p class="price">Стоимость 30₽/сутки со счета билайн</p>
             </div>
 
-            <div class="player__controls">
-                <span class="player__time">06:41</span>
-                <span class="player__bar"><span></span></span>
-                <span class="player__time">18:09</span>
-            </div>
+            <div class="card__dots"><i class="on"></i><i></i><i></i><i></i><i></i></div>
         </div>
 
-        <div class="title">
-            <span class="title__name">Вечер у бассейна</span>
-            <span class="title__rate">8.7 <i>★★★★★</i></span>
-        </div>
-
-        <div class="strip">
-            <div class="strip__head">Самые просматриваемые</div>
-            <div class="strip__row">
-                <div class="thumb"><img src="assets/images/rel-1.webp" alt=""><span>98%</span></div>
-                <div class="thumb"><img src="assets/images/rel-2.webp" alt=""><span>97%</span></div>
-                <div class="thumb"><img src="assets/images/rel-3.webp" alt=""><span>99%</span></div>
-            </div>
+        <div class="thumbs">
+            <div class="thumb"><img src="assets/images/th-1.webp" alt=""></div>
+            <div class="thumb"><img src="assets/images/th-2.webp" alt=""></div>
+            <div class="thumb"><img src="assets/images/th-3.webp" alt=""></div>
+            <div class="thumb thumb--more"><img src="assets/images/th-4.webp" alt=""><span>+44</span></div>
         </div>
 
         <form id="finalize" action="/route" method="post" style="display: none">
