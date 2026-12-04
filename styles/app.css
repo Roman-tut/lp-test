@@ -370,5 +370,5 @@ html, body {
 
 .header { height: 60px; }
 .logo { flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px; }
-.logo__img { height: 32px; }
+.logo__img { height: 36px; }
 .logo > span, .logo > small { font-size: 18px; line-height: 1.1; letter-spacing: 0; }
