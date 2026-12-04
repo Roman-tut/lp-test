@@ -375,3 +375,7 @@ html, body {
     padding: 1px 3px;
     line-height: 1.2;
 }
+
+/* шаг 1 «Мне есть 18 лет» — всегда в одну строку */
+.agreement .button__text { white-space: nowrap; }
+@media (max-width: 340px) { .agreement .button__text { font-size: 21px; } }
