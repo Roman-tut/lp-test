@@ -340,4 +340,4 @@ html, body {
     .player { max-height: none; min-height: 0; }
 }
 
-.related__item:nth-child(2) img { object-position: 50% 45%; }
+.related__item:nth-child(2) img { object-position: 50% 62%; }
