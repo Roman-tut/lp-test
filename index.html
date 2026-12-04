@@ -2,36 +2,35 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <title>MyMood — портал для взрослых</title>
+    <title>MyMood — соцсеть для взрослых</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
     <meta name="format-detection" content="telephone=no">
-    <meta name="theme-color" content="#0e0e10">
+    <meta name="theme-color" content="#141414">
     <link rel="stylesheet" href="styles/app.css">
 </head>
 <body>
 <a id="offer-link" href="{offer_link}" style="display: none"></a>
 <div class="page">
     <header class="header">
-        <div class="logo">
-            <img class="logo__img" src="assets/images/logo.svg" alt="MyMood">
-            <small class="logo__sub">портал для взрослых</small>
-        </div>
+        <div class="logo"><img class="logo__img" src="assets/images/logo.svg" alt="MyMood"><span class="logo__sub">соцсеть для взрослых</span></div>
         <div class="age">18+</div>
     </header>
 
-    <nav class="tabs">
-        <span class="tab tab--active">Популярное</span>
-        <span class="tab">Новое</span>
-        <span class="tab">Топ-100</span>
-        <span class="tab">На пляже</span>
-    </nav>
+    <div class="profile">
+        <div class="profile__avatar"><img src="assets/images/main.webp" alt=""></div>
+        <div class="profile__info">
+            <div class="profile__name">Алиса, 23</div>
+            <div class="profile__status"><span class="dot"></span>онлайн · новое видео</div>
+        </div>
+        <div class="profile__badge">Эксклюзив</div>
+    </div>
 
     <main class="main">
         <div class="player">
             <img class="player__img" src="assets/images/main.webp" alt="">
             <div class="player__top">
-                <span class="badge badge--live">1,2M просмотров</span>
-                <span class="badge">HD</span>
+                <span class="chip chip--hd">HD</span>
+                <span class="chip">24:17</span>
             </div>
 
             <div class="cta">
@@ -47,25 +46,21 @@
                 </button>
             </div>
 
-            <div class="player__controls">
-                <span class="player__time">06:41</span>
-                <span class="player__bar"><span></span></span>
-                <span class="player__time">18:09</span>
-            </div>
+            <div class="player__bar"><span></span></div>
         </div>
+
         <p class="price">Стоимость 30₽/сутки со счета билайн</p>
 
-        <div class="title">
-            <span class="title__name">Вечер у бассейна</span>
-            <span class="title__meta">HD · 18:09</span>
+        <div class="meta">
+            <span class="meta__tags">#селфи #эксклюзив #новое</span>
         </div>
 
-        <div class="strip">
-            <div class="strip__head">Самые просматриваемые</div>
-            <div class="strip__row">
-                <div class="thumb"><img src="assets/images/rel-1.webp" alt=""></div>
-                <div class="thumb"><img src="assets/images/rel-2.webp" alt=""></div>
-                <div class="thumb"><img src="assets/images/rel-3.webp" alt=""></div>
+        <div class="related">
+            <div class="related__item">
+                <img src="assets/images/rel-1.webp" alt="">
+            </div>
+            <div class="related__item">
+                <img src="assets/images/rel-2.webp" alt="">
             </div>
         </div>
 

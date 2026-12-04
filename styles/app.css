@@ -1,11 +1,10 @@
 :root {
-    --bg: #0e0e10;
-    --panel: #18181b;
-    --line: #2a2a2e;
-    --text: #f2f2f2;
-    --muted: #9b9ba1;
-    --accent: #e8264f;
-    --gold: #f5b82e;
+    --accent: #ec1367;
+    --bg: #ffffff;
+    --text: #1d1d1f;
+    --muted: #8a8a8e;
+    --header-bg: #141414;
+    --online: #2fc15c;
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -31,60 +30,65 @@ html, body {
 /* ===== Шапка ===== */
 .header {
     flex-shrink: 0;
-    height: 50px;
+    height: 48px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     padding: 0 12px;
-    border-bottom: 1px solid var(--line);
+    background: var(--header-bg);
+    color: #fff;
 }
 
-.logo { display: flex; align-items: center; gap: 8px; }
-.logo__mark {
-    width: 28px; height: 28px;
-    border-radius: 8px;
-    background: var(--accent);
-    position: relative;
-}
-.logo__mark::after {
-    content: '';
-    position: absolute;
-    left: 7px; top: 7px;
-    width: 14px; height: 14px;
-    border-radius: 50%;
-    border: 3px solid #fff;
-    border-right-color: transparent;
-    transform: rotate(-45deg);
-}
-.logo__text { display: flex; flex-direction: column; line-height: 1.05; }
-.logo__text b { font-size: 22px; font-weight: 800; letter-spacing: .5px; }
-.logo__text small { font-size: 11px; color: var(--muted); }
+.logo { display: flex; align-items: baseline; gap: 8px; white-space: nowrap; }
+.logo__brand { font-size: 22px; font-weight: 800; color: var(--accent); letter-spacing: -.3px; }
+.logo__sub { font-size: 13px; color: #d0d0d0; }
 
 .age {
-    background: var(--accent);
-    color: #fff;
-    font-size: 13px; font-weight: 800;
-    border-radius: 6px;
-    padding: 4px 7px;
+    width: 34px; height: 34px;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 700;
 }
 
-/* ===== Табы (неактивные, информационные) ===== */
-.tabs {
+/* ===== Профиль ===== */
+.profile {
     flex-shrink: 0;
     display: flex;
-    gap: 6px;
-    padding: 8px 10px;
-    overflow: hidden;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+}
+
+.profile__avatar {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    padding: 2px;
+    background: linear-gradient(135deg, #ff8a00, var(--accent), #8a2be2);
+    flex-shrink: 0;
+}
+.profile__avatar img {
+    width: 100%; height: 100%;
+    border-radius: 50%;
+    border: 2px solid #fff;
+    object-fit: cover;
+    object-position: 50% 15%;
+    display: block;
+}
+
+.profile__info { flex: 1; min-width: 0; }
+.profile__name { font-size: 15px; font-weight: 700; line-height: 1.2; }
+.profile__status { font-size: 12px; color: var(--muted); display: flex; align-items: center; gap: 5px; }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--online); display: inline-block; }
+
+.profile__badge {
+    font-size: 11px; font-weight: 700;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    border-radius: 12px;
+    padding: 3px 9px;
     white-space: nowrap;
 }
-.tab {
-    font-size: 12px; font-weight: 600;
-    color: var(--muted);
-    background: var(--panel);
-    border-radius: 14px;
-    padding: 5px 11px;
-}
-.tab--active { color: #fff; background: #3a3a40; }
 
 /* ===== Центр ===== */
 .main {
@@ -99,13 +103,13 @@ html, body {
     position: relative;
     flex: 1 1 auto;
     min-height: 220px;
-    max-height: 60svh;
+    max-height: 61svh;
     border-radius: 10px;
     overflow: hidden;
     display: flex;
     align-items: center;
     justify-content: center;
-    background: #000;
+    background: #222;
 }
 
 .player__img {
@@ -113,52 +117,44 @@ html, body {
     inset: 0;
     width: 100%; height: 100%;
     object-fit: cover;
-    object-position: 60% 60%;
+    object-position: 50% 20%;
 }
 
 .player::after {
     content: '';
     position: absolute;
     inset: 0;
-    background: linear-gradient(180deg, rgba(0,0,0,.35) 0%, rgba(0,0,0,0) 25%, rgba(0,0,0,0) 70%, rgba(0,0,0,.6) 100%);
+    background: linear-gradient(180deg, rgba(0,0,0,.25) 0%, rgba(0,0,0,0) 30%, rgba(0,0,0,0) 60%, rgba(0,0,0,.45) 100%);
     pointer-events: none;
 }
 
 .player__top {
     position: absolute;
-    top: 8px; left: 8px; right: 8px;
+    top: 8px; left: 8px;
     z-index: 2;
-    display: flex;
-    justify-content: space-between;
+    display: flex; gap: 6px;
 }
-.badge {
+
+.chip {
     background: rgba(0,0,0,.6);
     color: #fff;
     font-size: 11px; font-weight: 700;
     border-radius: 4px;
-    padding: 3px 7px;
+    padding: 3px 6px;
 }
-.badge--live { color: #ff5a78; }
+.chip--hd { background: var(--accent); }
 
-.player__controls {
+.player__bar {
     position: absolute;
     left: 10px; right: 10px; bottom: 8px;
-    z-index: 2;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 11px;
-    color: #ddd;
-}
-.player__bar {
-    flex: 1;
     height: 4px;
     border-radius: 2px;
-    background: rgba(255,255,255,.3);
+    background: rgba(255,255,255,.35);
+    z-index: 2;
 }
 .player__bar span {
     display: block;
-    width: 37%; height: 100%;
+    width: 35%; height: 100%;
     border-radius: 2px;
     background: var(--accent);
 }
@@ -201,6 +197,7 @@ html, body {
     justify-content: center;
     gap: 10px;
 }
+
 .agreement__checkbox {
     position: relative;
     width: 26px; height: 26px;
@@ -218,6 +215,7 @@ html, body {
     transform: rotate(45deg);
 }
 .main--checked .agreement__checkbox::after { border-color: #000; }
+
 .agreement__text {
     font-size: 16px;
     line-height: 1.2;
@@ -241,13 +239,14 @@ html, body {
     text-transform: uppercase;
     color: #fff;
 }
+
 .button__icon { width: 24px; height: 24px; flex-shrink: 0; }
 
 /* ===== Цена: строго под кнопкой, контрастная плашка ===== */
 .price {
-    /* без плашки: ровный тёмный фон страницы, контраст ~10:1 */
+    /* без плашки: ровный белый фон страницы, контраст ~7:1 */
     margin-top: 3px;
-    color: #bdbdbd;
+    color: #5a5a5a;
     font-size: 17px;
     font-weight: 400;
     line-height: 1.3;
@@ -256,29 +255,32 @@ html, body {
     flex-shrink: 0;
 }
 
-/* ===== Заголовок видео ===== */
-.title {
+/* ===== Мета ===== */
+.meta {
     flex-shrink: 0;
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    padding: 7px 4px 4px;
-}
-.title__name { font-size: 15px; font-weight: 700; }
-.title__rate { font-size: 13px; font-weight: 700; color: var(--gold); }
-.title__rate i { font-style: normal; font-size: 11px; margin-left: 2px; }
-
-/* ===== Лента ===== */
-.strip { flex-shrink: 0; padding-bottom: 6px; }
-.strip__head {
-    font-size: 12px; font-weight: 700;
+    gap: 12px;
+    padding: 7px 4px 5px;
+    font-size: 13px;
     color: var(--muted);
-    text-transform: uppercase;
-    letter-spacing: .5px;
-    padding: 0 4px 5px;
 }
-.strip__row { display: flex; gap: 6px; }
-.thumb {
+.meta__item { display: inline-flex; align-items: center; gap: 4px; font-weight: 600; }
+.meta__item--rate { color: #ef9f27; }
+.meta__tags { margin-left: auto; color: var(--accent); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.ico { width: 15px; height: 15px; display: inline-block; background: no-repeat center / contain; }
+.ico--eye { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a8a8e' stroke-width='2'%3E%3Cpath d='M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/svg%3E"); }
+.ico--heart { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23ec1367'%3E%3Cpath d='M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z'/%3E%3C/svg%3E"); }
+
+/* ===== Похожие ===== */
+.related {
+    flex-shrink: 0;
+    display: flex;
+    gap: 8px;
+    padding-bottom: 6px;
+}
+.related__item {
     position: relative;
     flex: 1;
     height: 15vh;
@@ -286,30 +288,22 @@ html, body {
     border-radius: 8px;
     overflow: hidden;
 }
-.thumb img {
+.related__item img {
     width: 100%; height: 100%;
     object-fit: cover;
-    object-position: 50% 45%;
-}
-.thumb span {
-    position: absolute;
-    right: 5px; top: 5px;
-    background: #2fb35c;
-    color: #fff;
-    font-size: 10px; font-weight: 700;
-    border-radius: 4px;
-    padding: 2px 5px;
+    object-position: 50% 25%;
 }
 
 /* ===== Футер ===== */
 .footer {
     flex-shrink: 0;
-    padding: 4px 8px;
+    padding: 4px 8px 4px;
     font-size: 10px;
     line-height: 1.2;
     text-align: center;
-    color: #b4b4ba;
-    border-top: 1px solid var(--line);
+    color: #6e6e73;
+    border-top: 1px solid #e5e5ea;
+    background: #fff;
 }
 .footer a { color: inherit; text-decoration: underline; }
 
@@ -317,7 +311,6 @@ html, body {
 @media (max-width: 340px) {
     .price { font-size: 15px !important; }
     .agreement__text { font-size: 14px !important; }
-    .related__lock { font-size: 10px; padding: 3px 6px; }
 }
 
 @media (max-width: 380px) {
@@ -325,34 +318,35 @@ html, body {
     .button__text { font-size: 26px; }
     .agreement__text { font-size: 15px; }
     .button__icon { width: 22px; height: 22px; }
-    .thumb { height: 12vh; }
+    .profile { padding: 6px 12px; }
+    .related__item { height: 12vh; }
 }
 
 @media (max-height: 640px) {
-    .tabs { padding: 5px 10px; }
-    .thumb { height: 11vh; }
-    .strip__head { display: none; }
+    .profile { padding: 4px 12px; }
+    .profile__avatar { width: 34px; height: 34px; }
+    .related__item { height: 11vh; }
+    .meta { padding: 4px 4px 3px; }
 }
 
 @media (max-height: 520px) {
-    .strip { display: none; }
+    .related { display: none; }
     .player { min-height: 180px; }
 }
 
 @media (orientation: landscape) and (max-height: 500px) {
-    .tabs, .title, .strip { display: none; }
+    .profile, .meta, .related { display: none; }
     .player { max-height: none; min-height: 0; }
 }
 
-.thumb:nth-child(1) img { object-position: 50% 62%; }
+.related__item:nth-child(2) img { object-position: 50% 62%; }
 
 /* оригинальный логотип MyMood (из mm65) */
-.logo { flex-direction: column; align-items: flex-start; gap: 2px; }
-.logo__img { height: 24px; width: auto; display: block; }
-.logo__sub { font-size: 11px; color: var(--muted); line-height: 1; }
+.logo { align-items: center; }
+.logo__img { height: 26px; width: auto; display: block; }
 
-/* прогресс-бар над кнопкой, т.к. кнопка теперь у нижнего края */
-.player__controls { bottom: calc(19vh + 10px); }
-@media (max-height: 337px) { .player__controls { bottom: 74px; } }
-.title { padding-top: 10px; }
-.title__meta { font-size: 12px; font-weight: 700; color: var(--muted); }
+/* прогресс-бар над кнопкой */
+.player__bar { bottom: calc(19vh + 10px); }
+@media (max-height: 337px) { .player__bar { bottom: 74px; } }
+.meta { padding-top: 10px; justify-content: center; }
+.meta__tags { margin-left: 0; }
