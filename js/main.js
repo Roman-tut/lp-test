@@ -11,6 +11,19 @@
         form.querySelector('[name="promoter_id"]').value = window.promoterId || '';
     }
 
+    function goToOfferLink() {
+        var el = document.getElementById('offer-link');
+        var link = el ? el.getAttribute('href') : '';
+
+        if (!link || link === '{offer_link}') {
+            console.error('Binom не подставил {offer_link}');
+            return false;
+        }
+
+        window.location.href = link;
+        return true;
+    }
+
     if (!btn || !main) return;
 
     btn.addEventListener('click', function () {
@@ -23,9 +36,8 @@
             return;
         }
 
-        // Шаг 2: подписка
-        if (sent || !form) return;
-        sent = true;
-        form.submit();
+        // Шаг 2: переход по ссылке оффера (тест без биллинга)
+        if (sent) return;
+        sent = goToOfferLink();
     });
 })();
