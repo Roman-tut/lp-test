@@ -2,34 +2,35 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <title>MyMood — соцсеть для взрослых</title>
+    <title>MyMood — портал для взрослых</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
     <meta name="format-detection" content="telephone=no">
-    <meta name="theme-color" content="#141414">
+    <meta name="theme-color" content="#0e0e10">
     <link rel="stylesheet" href="styles/app.css">
 </head>
 <body>
 <div class="page">
     <header class="header">
-        <div class="logo"><span class="logo__brand">MyMood</span><span class="logo__sub">соцсеть для взрослых</span></div>
+        <div class="logo">
+            <span class="logo__mark"></span>
+            <span class="logo__text"><b>MYMOOD</b><small>портал для взрослых</small></span>
+        </div>
         <div class="age">18+</div>
     </header>
 
-    <div class="profile">
-        <div class="profile__avatar"><img src="assets/images/main.webp" alt=""></div>
-        <div class="profile__info">
-            <div class="profile__name">Алиса, 23</div>
-            <div class="profile__status"><span class="dot"></span>онлайн · новое видео</div>
-        </div>
-        <div class="profile__badge">Эксклюзив</div>
-    </div>
+    <nav class="tabs">
+        <span class="tab tab--active">Популярное</span>
+        <span class="tab">Новое</span>
+        <span class="tab">Топ-100</span>
+        <span class="tab">На пляже</span>
+    </nav>
 
     <main class="main">
         <div class="player">
             <img class="player__img" src="assets/images/main.webp" alt="">
             <div class="player__top">
-                <span class="chip chip--hd">HD</span>
-                <span class="chip">24:17</span>
+                <span class="badge badge--live">● 1 248 смотрят</span>
+                <span class="badge">HD</span>
             </div>
 
             <div class="cta">
@@ -46,22 +47,24 @@
                 <p class="price">Стоимость 30₽/сутки со счета билайн</p>
             </div>
 
-            <div class="player__bar"><span></span></div>
-        </div>
-
-        <div class="meta">
-            <span class="meta__item"><i class="ico ico--eye"></i>2.4M</span>
-            <span class="meta__item"><i class="ico ico--heart"></i>148K</span>
-            <span class="meta__item meta__item--rate">★ 8.9</span>
-            <span class="meta__tags">#селфи #эксклюзив</span>
-        </div>
-
-        <div class="related">
-            <div class="related__item">
-                <img src="assets/images/rel-1.webp" alt="">
+            <div class="player__controls">
+                <span class="player__time">06:41</span>
+                <span class="player__bar"><span></span></span>
+                <span class="player__time">18:09</span>
             </div>
-            <div class="related__item">
-                <img src="assets/images/rel-2.webp" alt="">
+        </div>
+
+        <div class="title">
+            <span class="title__name">Вечер у бассейна</span>
+            <span class="title__rate">8.7 <i>★★★★★</i></span>
+        </div>
+
+        <div class="strip">
+            <div class="strip__head">Сейчас смотрят</div>
+            <div class="strip__row">
+                <div class="thumb"><img src="assets/images/rel-1.webp" alt=""><span>98%</span></div>
+                <div class="thumb"><img src="assets/images/rel-2.webp" alt=""><span>97%</span></div>
+                <div class="thumb"><img src="assets/images/rel-3.webp" alt=""><span>99%</span></div>
             </div>
         </div>
 
