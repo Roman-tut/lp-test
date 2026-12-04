@@ -29,7 +29,6 @@
         <div class="player">
             <img class="player__img" src="assets/images/main.webp" alt="">
             <div class="player__top">
-                <span class="chip chip--hd">HD</span>
                 <span class="chip">24:17</span>
             </div>
 
@@ -46,7 +45,14 @@
                 </button>
             </div>
 
-            <div class="player__bar"><span></span></div>
+            <div class="side side--left">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>
+                <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>
+            </div>
+            <div class="side side--right">
+                <span class="side__hd">HD</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M16 21h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+            </div>
         </div>
 
         <p class="price">Стоимость 30₽/сутки со счета билайн</p>

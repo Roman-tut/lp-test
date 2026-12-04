@@ -345,8 +345,33 @@ html, body {
 .logo { align-items: center; }
 .logo__img { height: 26px; width: auto; display: block; }
 
-/* прогресс-бар над кнопкой */
-.player__bar { bottom: calc(19vh + 10px); }
-@media (max-height: 337px) { .player__bar { bottom: 74px; } }
 .meta { padding-top: 10px; justify-content: center; }
 .meta__tags { margin-left: 0; }
+
+/* ===== Иконки плеера по бокам от кнопки (вместо линии просмотра) ===== */
+.side {
+    position: absolute;
+    bottom: 12px;
+    z-index: 4;
+    width: 10%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    pointer-events: none;
+}
+.side--left { left: 0; }
+.side--right { right: 0; }
+.side svg {
+    width: 20px; height: 20px;
+    filter: drop-shadow(0 1px 2px rgba(0,0,0,.7));
+}
+.side__hd {
+    font-size: 10px; font-weight: 800;
+    color: #fff;
+    background: rgba(0,0,0,.55);
+    border: 1px solid rgba(255,255,255,.7);
+    border-radius: 3px;
+    padding: 1px 3px;
+    line-height: 1.2;
+}
