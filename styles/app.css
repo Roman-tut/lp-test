@@ -268,7 +268,6 @@ html, body {
 }
 
 @media (max-width: 380px) {
-    .price { font-size: 16px; }
     .button__text { font-size: 26px; }
     .agreement__text { font-size: 15px; }
     .button__icon { width: 22px; height: 22px; }
