@@ -339,3 +339,5 @@ html, body {
     .profile, .meta, .related { display: none; }
     .player { max-height: none; min-height: 0; }
 }
+
+.related__item:nth-child(2) img { object-position: 50% 75%; }
