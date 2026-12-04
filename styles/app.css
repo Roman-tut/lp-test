@@ -1,10 +1,11 @@
 :root {
-    --bg: #0b1f24;
-    --bg-2: #10292f;
-    --text: #f4f1ea;
-    --muted: #9fb7bb;
-    --gold: #e2b866;
-    --aqua: #3fd0d4;
+    --bg: #0e0e10;
+    --panel: #18181b;
+    --line: #2a2a2e;
+    --text: #f2f2f2;
+    --muted: #9b9ba1;
+    --accent: #e8264f;
+    --gold: #f5b82e;
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -35,32 +36,55 @@ html, body {
     align-items: center;
     justify-content: space-between;
     padding: 0 12px;
+    border-bottom: 1px solid var(--line);
 }
 
-.logo {
-    display: flex;
-    flex-direction: column;
-    font-size: 22px;
-    font-weight: 800;
-    line-height: 1.05;
-    color: var(--gold);
-    letter-spacing: .3px;
+.logo { display: flex; align-items: center; gap: 8px; }
+.logo__mark {
+    width: 28px; height: 28px;
+    border-radius: 8px;
+    background: var(--accent);
+    position: relative;
 }
-.logo span {
-    font-size: 11px;
-    font-weight: 400;
-    color: var(--muted);
-    letter-spacing: 0;
+.logo__mark::after {
+    content: '';
+    position: absolute;
+    left: 7px; top: 7px;
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    border: 3px solid #fff;
+    border-right-color: transparent;
+    transform: rotate(-45deg);
 }
+.logo__text { display: flex; flex-direction: column; line-height: 1.05; }
+.logo__text b { font-size: 22px; font-weight: 800; letter-spacing: .5px; }
+.logo__text small { font-size: 11px; color: var(--muted); }
 
 .age {
-    width: 34px; height: 34px;
-    border-radius: 50%;
-    border: 2px solid var(--gold);
-    color: var(--gold);
-    display: flex; align-items: center; justify-content: center;
-    font-size: 12px; font-weight: 800;
+    background: var(--accent);
+    color: #fff;
+    font-size: 13px; font-weight: 800;
+    border-radius: 6px;
+    padding: 4px 7px;
 }
+
+/* ===== Табы (неактивные, информационные) ===== */
+.tabs {
+    flex-shrink: 0;
+    display: flex;
+    gap: 6px;
+    padding: 8px 10px;
+    overflow: hidden;
+    white-space: nowrap;
+}
+.tab {
+    font-size: 12px; font-weight: 600;
+    color: var(--muted);
+    background: var(--panel);
+    border-radius: 14px;
+    padding: 5px 11px;
+}
+.tab--active { color: #fff; background: #3a3a40; }
 
 /* ===== Центр ===== */
 .main {
@@ -71,71 +95,79 @@ html, body {
     padding: 0 8px;
 }
 
-.card {
+.player {
     position: relative;
     flex: 1 1 auto;
     min-height: 220px;
-    border-radius: 14px;
+    max-height: 60svh;
+    border-radius: 10px;
     overflow: hidden;
     display: flex;
     align-items: center;
     justify-content: center;
-    background: var(--bg-2);
-    box-shadow: 0 0 0 1px rgba(226, 184, 102, .35);
+    background: #000;
 }
 
-.card__img {
+.player__img {
     position: absolute;
     inset: 0;
     width: 100%; height: 100%;
     object-fit: cover;
-    object-position: 45% 70%;
+    object-position: 60% 60%;
 }
 
-.card::after {
+.player::after {
     content: '';
     position: absolute;
     inset: 0;
-    background: linear-gradient(180deg, rgba(5,20,24,.7) 0%, rgba(5,20,24,0) 28%, rgba(5,20,24,0) 72%, rgba(5,20,24,.55) 100%);
+    background: linear-gradient(180deg, rgba(0,0,0,.35) 0%, rgba(0,0,0,0) 25%, rgba(0,0,0,0) 70%, rgba(0,0,0,.6) 100%);
     pointer-events: none;
 }
 
-.card__top {
+.player__top {
     position: absolute;
-    top: 10px; left: 12px; right: 12px;
-    z-index: 2;
-}
-.card__title { font-size: 19px; font-weight: 800; line-height: 1.2; }
-.card__count { font-size: 12px; color: #d7e4e5; margin-top: 2px; }
-.card__count span {
-    color: #1a1a1a;
-    background: var(--gold);
-    font-weight: 800;
-    font-size: 10px;
-    border-radius: 3px;
-    padding: 1px 5px;
-}
-
-.card__dots {
-    position: absolute;
-    left: 0; right: 0; bottom: 10px;
+    top: 8px; left: 8px; right: 8px;
     z-index: 2;
     display: flex;
-    justify-content: center;
-    gap: 6px;
+    justify-content: space-between;
 }
-.card__dots i {
-    width: 6px; height: 6px;
-    border-radius: 50%;
-    background: rgba(255,255,255,.45);
+.badge {
+    background: rgba(0,0,0,.6);
+    color: #fff;
+    font-size: 11px; font-weight: 700;
+    border-radius: 4px;
+    padding: 3px 7px;
 }
-.card__dots i.on { width: 18px; border-radius: 3px; background: var(--gold); }
+.badge--live { color: #ff5a78; }
+
+.player__controls {
+    position: absolute;
+    left: 10px; right: 10px; bottom: 8px;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    color: #ddd;
+}
+.player__bar {
+    flex: 1;
+    height: 4px;
+    border-radius: 2px;
+    background: rgba(255,255,255,.3);
+}
+.player__bar span {
+    display: block;
+    width: 37%; height: 100%;
+    border-radius: 2px;
+    background: var(--accent);
+}
 
 /* ===== Кнопка (размер и контраст как в lp107) ===== */
 .cta {
     position: absolute;
     left: 0; right: 0;
-    bottom: 46px; /* над имитацией плеера */
+    bottom: 0; /* кнопка прижата к низу плеера, цена — сразу под плеером */
     z-index: 3;
     display: flex;
     flex-direction: column;
@@ -213,48 +245,60 @@ html, body {
 
 /* ===== Цена: строго под кнопкой, контрастная плашка ===== */
 .price {
-    margin-top: 4px;
-    padding: 2px 8px;
-    background: #1c1c1c;
-    color: #c2c2c2;
+    /* без плашки: ровный тёмный фон страницы, контраст ~10:1 */
+    margin-top: 3px;
+    color: #bdbdbd;
     font-size: 17px;
     font-weight: 400;
     line-height: 1.3;
-    border-radius: 3px;
     text-align: center;
     white-space: nowrap;
+    flex-shrink: 0;
 }
 
-/* ===== Превью фотосета ===== */
-.thumbs {
+/* ===== Заголовок видео ===== */
+.title {
     flex-shrink: 0;
     display: flex;
-    gap: 6px;
-    padding: 8px 0 6px;
+    align-items: center;
+    justify-content: space-between;
+    padding: 7px 4px 4px;
 }
+.title__name { font-size: 15px; font-weight: 700; }
+.title__rate { font-size: 13px; font-weight: 700; color: var(--gold); }
+.title__rate i { font-style: normal; font-size: 11px; margin-left: 2px; }
+
+/* ===== Лента ===== */
+.strip { flex-shrink: 0; padding-bottom: 6px; }
+.strip__head {
+    font-size: 12px; font-weight: 700;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: .5px;
+    padding: 0 4px 5px;
+}
+.strip__row { display: flex; gap: 6px; }
 .thumb {
     position: relative;
     flex: 1;
-    aspect-ratio: 1 / 1;
-    max-height: 13vh;
+    height: 15vh;
+    max-height: 150px;
     border-radius: 8px;
     overflow: hidden;
 }
 .thumb img {
     width: 100%; height: 100%;
     object-fit: cover;
-    object-position: 50% 40%;
+    object-position: 50% 45%;
 }
-.thumb--more span {
+.thumb span {
     position: absolute;
-    inset: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: rgba(5,20,24,.55);
-    color: var(--gold);
-    font-size: 18px;
-    font-weight: 800;
+    right: 5px; top: 5px;
+    background: #2fb35c;
+    color: #fff;
+    font-size: 10px; font-weight: 700;
+    border-radius: 4px;
+    padding: 2px 5px;
 }
 
 /* ===== Футер ===== */
@@ -264,8 +308,8 @@ html, body {
     font-size: 10px;
     line-height: 1.2;
     text-align: center;
-    color: #b9cbcd;
-    border-top: 1px solid rgba(255,255,255,.08);
+    color: #b4b4ba;
+    border-top: 1px solid var(--line);
 }
 .footer a { color: inherit; text-decoration: underline; }
 
@@ -273,6 +317,7 @@ html, body {
 @media (max-width: 340px) {
     .price { font-size: 15px !important; }
     .agreement__text { font-size: 14px !important; }
+    .related__lock { font-size: 10px; padding: 3px 6px; }
 }
 
 @media (max-width: 380px) {
@@ -280,72 +325,34 @@ html, body {
     .button__text { font-size: 26px; }
     .agreement__text { font-size: 15px; }
     .button__icon { width: 22px; height: 22px; }
-    .card__title { font-size: 17px; }
+    .thumb { height: 12vh; }
 }
 
 @media (max-height: 640px) {
-    .thumb { max-height: 10vh; }
-    .thumbs { padding: 5px 0 4px; }
+    .tabs { padding: 5px 10px; }
+    .thumb { height: 11vh; }
+    .strip__head { display: none; }
 }
 
 @media (max-height: 520px) {
-    .thumbs { display: none; }
-    .card { min-height: 180px; }
+    .strip { display: none; }
+    .player { min-height: 180px; }
 }
 
 @media (orientation: landscape) and (max-height: 500px) {
-    .thumbs { display: none; }
-    .card { min-height: 0; }
-    .card__top { display: flex; align-items: baseline; gap: 10px; }
+    .tabs, .title, .strip { display: none; }
+    .player { max-height: none; min-height: 0; }
 }
-
-/* оригинальный логотип MyMood (из mm65) */
-.logo { gap: 3px; align-items: flex-start; }
-.logo__img { height: 24px; width: auto; display: block; }
 
 .thumb:nth-child(1) img { object-position: 50% 62%; }
 
-/* ===== Имитация плеера ===== */
-.pl {
-    position: absolute;
-    left: 10px; right: 10px; bottom: 6px;
-    z-index: 2;
-}
-.pl__bar {
-    position: relative;
-    height: 4px;
-    border-radius: 2px;
-    background: rgba(255,255,255,.3);
-}
-.pl__bar span {
-    position: absolute;
-    left: 0; top: 0; bottom: 0;
-    width: 22%;
-    border-radius: 2px;
-    background: var(--gold);
-}
-.pl__bar span::after {
-    content: '';
-    position: absolute;
-    right: -6px; top: -4px;
-    width: 12px; height: 12px;
-    border-radius: 50%;
-    background: var(--gold);
-}
-.pl__row {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-top: 7px;
-    color: #fff;
-}
-.pl__ico { width: 18px; height: 18px; flex-shrink: 0; }
-.pl__time { font-size: 12px; color: #e6eeee; }
-.pl__hd {
-    margin-left: auto;
-    font-size: 10px; font-weight: 800;
-    color: #1a1a1a;
-    background: var(--gold);
-    border-radius: 3px;
-    padding: 1px 4px;
-}
+/* оригинальный логотип MyMood (из mm65) */
+.logo { flex-direction: column; align-items: flex-start; gap: 2px; }
+.logo__img { height: 24px; width: auto; display: block; }
+.logo__sub { font-size: 11px; color: var(--muted); line-height: 1; }
+
+/* прогресс-бар над кнопкой, т.к. кнопка теперь у нижнего края */
+.player__controls { bottom: calc(19vh + 10px); }
+@media (max-height: 337px) { .player__controls { bottom: 74px; } }
+.title { padding-top: 10px; }
+.title__meta { font-size: 12px; font-weight: 700; color: var(--muted); }

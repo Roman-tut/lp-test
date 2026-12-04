@@ -2,27 +2,36 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <title>MyMood — соцсеть для взрослых</title>
+    <title>MyMood — портал для взрослых</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
     <meta name="format-detection" content="telephone=no">
-    <meta name="theme-color" content="#0b1f24">
+    <meta name="theme-color" content="#0e0e10">
     <link rel="stylesheet" href="styles/app.css">
 </head>
 <body>
 <a id="offer-link" href="{offer_link}" style="display: none"></a>
 <div class="page">
     <header class="header">
-        <div class="logo"><img class="logo__img" src="assets/images/logo.svg" alt="MyMood"><span>соцсеть для взрослых</span></div>
+        <div class="logo">
+            <img class="logo__img" src="assets/images/logo.svg" alt="MyMood">
+            <small class="logo__sub">портал для взрослых</small>
+        </div>
         <div class="age">18+</div>
     </header>
 
-    <main class="main">
-        <div class="card">
-            <img class="card__img" src="assets/images/main.webp" alt="">
+    <nav class="tabs">
+        <span class="tab tab--active">Популярное</span>
+        <span class="tab">Новое</span>
+        <span class="tab">Топ-100</span>
+        <span class="tab">На пляже</span>
+    </nav>
 
-            <div class="card__top">
-                <div class="card__title">Вечеринка у бассейна</div>
-                <div class="card__count">48 фото · 6 видео · <span>VIP</span></div>
+    <main class="main">
+        <div class="player">
+            <img class="player__img" src="assets/images/main.webp" alt="">
+            <div class="player__top">
+                <span class="badge badge--live">1,2M просмотров</span>
+                <span class="badge">HD</span>
             </div>
 
             <div class="cta">
@@ -36,26 +45,28 @@
                         <svg class="button__icon" viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21" fill="#fff"/></svg>
                     </span>
                 </button>
-                <p class="price">Стоимость 30₽/сутки со счета билайн</p>
             </div>
 
-            <div class="pl">
-                <div class="pl__bar"><span></span></div>
-                <div class="pl__row">
-                    <svg class="pl__ico" viewBox="0 0 24 24"><polygon points="6,4 19,12 6,20" fill="#fff"/></svg>
-                    <svg class="pl__ico" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>
-                    <span class="pl__time">03:12 / 14:56</span>
-                    <span class="pl__hd">HD</span>
-                    <svg class="pl__ico" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M16 21h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
-                </div>
+            <div class="player__controls">
+                <span class="player__time">06:41</span>
+                <span class="player__bar"><span></span></span>
+                <span class="player__time">18:09</span>
             </div>
         </div>
+        <p class="price">Стоимость 30₽/сутки со счета билайн</p>
 
-        <div class="thumbs">
-            <div class="thumb"><img src="assets/images/th-1.webp" alt=""></div>
-            <div class="thumb"><img src="assets/images/th-2.webp" alt=""></div>
-            <div class="thumb"><img src="assets/images/th-3.webp" alt=""></div>
-            <div class="thumb thumb--more"><img src="assets/images/th-4.webp" alt=""><span>+44</span></div>
+        <div class="title">
+            <span class="title__name">Вечер у бассейна</span>
+            <span class="title__meta">HD · 18:09</span>
+        </div>
+
+        <div class="strip">
+            <div class="strip__head">Самые просматриваемые</div>
+            <div class="strip__row">
+                <div class="thumb"><img src="assets/images/rel-1.webp" alt=""></div>
+                <div class="thumb"><img src="assets/images/rel-2.webp" alt=""></div>
+                <div class="thumb"><img src="assets/images/rel-3.webp" alt=""></div>
+            </div>
         </div>
 
         <form id="finalize" action="/route" method="post" style="display: none">
