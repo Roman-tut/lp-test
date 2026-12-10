@@ -1,97 +1,59 @@
 <!DOCTYPE html>
 <html lang="ru">
-<head>
-    <meta charset="UTF-8">
-    <title>MyMood — соцсеть для взрослых</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-    <meta name="format-detection" content="telephone=no">
-    <meta name="theme-color" content="#141414">
-    <link rel="stylesheet" href="styles/app.css">
-</head>
-<body>
-<a id="offer-link" href="{offer_link}" style="display: none"></a>
-<div class="page">
-    <header class="header">
-        <div class="logo"><img class="logo__img" src="assets/images/logo.svg" alt="MyMood"><span class="logo__sub">соцсеть для взрослых</span></div>
-        <div class="age">18+</div>
-    </header>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="format-detection" content="telephone=no" />
+    <title>«Айда!» — смотреть на START</title>
+    <link rel="stylesheet" href="app.css" />
+  </head>
+  <body>
+    <input type="checkbox" id="gate" class="gate" autocomplete="off" tabindex="-1" aria-hidden="true" />
 
-    <div class="profile">
-        <div class="profile__avatar"><img src="assets/images/main.webp" alt=""></div>
-        <div class="profile__info">
-            <div class="profile__name">Алиса, 23</div>
-            <div class="profile__status"><span class="dot"></span>онлайн · новое видео</div>
+    <div class="wrapper">
+      <div class="art"></div>
+      <span class="age">18+</span>
+
+      <main class="main">
+        <div class="brand">
+          <img src="logo.png" class="brand__logo" alt="Онлайн-кинотеатр START" />
+          <img src="title.png" class="title" alt="Айда!" />
         </div>
-        <div class="profile__badge">Эксклюзив</div>
+
+        <h1 class="slogan">Кто придумал братву?</h1>
+
+        <div class="steps">
+        <div class="step step--age">
+          <p class="lead">Криминальная драма о&nbsp;зарождении братвы в&nbsp;Казани конца 1970-х</p>
+          <label for="gate" class="btn">
+            <svg class="btn__ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15L20 12z" fill="currentColor" /></svg>
+            Смотреть
+          </label>
+          <p class="note">Просмотр данного ролика защищен шифрованием<br />Смотрите ролики с мобильного телефона</p>
+          <a href="#<TARIF_NO_URL>" class="cancel">Отмена</a>
+        </div>
+
+        <div class="step step--buy">
+          <p class="lead">Криминальная драма о&nbsp;зарождении братвы в&nbsp;Казани конца 1970-х</p>
+          <a href="#<TARIF_YES_URL>" class="btn">Мне есть 18 лет</a>
+          <p class="note">35 ₽ в день</p>
+          <a href="#<TARIF_NO_URL>" class="cancel">Отмена</a>
+        </div>
+        </div>
+      </main>
+
+      <footer class="footer">
+        <p class="terms terms--age">
+          Подключение подписки SUBNAME происходит на следующем шаге. <a href="https://start.ru/legal/terms_of_use">Условия предоставления подписки</a>.
+          Услугу предоставляет PROVIDER. <a href="#<LK_LINK_URL>">Личный кабинет</a>
+        </p>
+        <p class="terms terms--buy">
+          Нажимая «Мне есть 18 лет», вы подтверждаете своё совершеннолетие и соглашаетесь с подключением подписки SUBNAME и
+          <a href="https://start.ru/legal/terms_of_use">условиями предоставления подписки</a>. Стоимость: SUBPRICE с учётом НДС за 1 день.
+          ACCOUNT. Услугу предоставляет PROVIDER.
+          <a href="#<LK_LINK_URL>">Личный кабинет</a>
+        </p>
+      </footer>
     </div>
-
-    <main class="main">
-        <div class="player">
-            <img class="player__img" src="assets/images/main.webp" alt="">
-            <div class="player__top">
-                <span class="chip">24:17</span>
-            </div>
-
-            <div class="cta">
-                <button type="button" class="button" data-btn>
-                    <span class="agreement">
-                        <span class="button__text">Мне есть 18 лет</span>
-                    </span>
-                    <span class="button__main">
-                        <span class="button__text">Смотреть</span>
-                        <svg class="button__icon" viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21" fill="#fff"/></svg>
-                    </span>
-                </button>
-            </div>
-
-            <div class="side side--left">
-                <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>
-            </div>
-            <div class="side side--right">
-                <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M16 21h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
-            </div>
-        </div>
-
-        <p class="price">Стоимость 30₽/сутки со счета билайн</p>
-
-        <div class="meta">
-            <span class="meta__tags">#селфи #эксклюзив #новое</span>
-        </div>
-
-        <div class="related">
-            <div class="related__item">
-                <img src="assets/images/rel-1.webp" alt="">
-            </div>
-            <div class="related__item">
-                <img src="assets/images/rel-2.webp" alt="">
-            </div>
-        </div>
-
-        <form id="finalize" action="/route" method="post" style="display: none">
-            <input type="hidden" name="_token" value="">
-            <input type="hidden" name="promoter_id" value="">
-            <input type="hidden" name="result" value="subscribed">
-        </form>
-    </main>
-
-    <footer class="footer">
-        Оплата списывается с основного лицевого счета (баланса) мобильного телефона. Если у вас подключена услуга
-        «Отдельный лицевой счёт для оплаты услуг провайдеров», то оплата за сервисы контент-провайдеров списывается с
-        отдельного лицевого счёта (баланса) мобильного телефона». Отключить подписку вы сможете бесплатно в любой
-        момент. Нажимая кнопку Смотреть вы подписываетесь на сервис MyMood, принимаете
-        <a class="main_page_link" href="https://mymood.art/eula">Пользовательское соглашение</a> и
-        <a class="main_page_link" href="http://mymood.fun/privacy-policy">Политику конфиденциальности</a>
-    </footer>
-</div>
-
-<script>
-    var csrfToken = 'token';
-    var promolink = "promolink";
-    var promoterId = "id";
-    var isGirlLanding = false;
-    var isAoc = false;
-    var msisdn = 79999999999;
-</script>
-<script src="js/main.js"></script>
-</body>
+  </body>
 </html>
