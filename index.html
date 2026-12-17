@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <title>Портал для взрослых</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=none">
-    <link rel="preload" as="image" href="assets/video/clip.webp">
+    <link rel="preload" as="image" href="assets/video/poster.jpg">
     <link rel="stylesheet" href="styles/app.css">
 </head>
 <body>
@@ -23,7 +23,7 @@
 
     <div class="middle-box">
         <div class="player">
-            <img class="player__video" src="assets/video/clip.webp" alt="">
+            <video class="player__video" src="assets/video/clip.mp4" poster="assets/video/poster.jpg" autoplay muted loop playsinline webkit-playsinline preload="auto" disablepictureinpicture></video>
             <div class="btn-box">
                 <a class="btn" href="{offer_link}">
                     <span class="btn-text">Смотреть</span>
@@ -53,5 +53,16 @@
             <a class="main_page_link" href="http://mymood.fun/privacy-policy">Политика конфиденциальности</a>
     </div>
 </div>
+<script>
+    (function () {
+        var v = document.querySelector('.player__video');
+        if (!v) return;
+        v.muted = true;
+        var play = function () { var p = v.play(); if (p && p.catch) p.catch(function () {}); };
+        play();
+        document.addEventListener('touchstart', play, { once: true, passive: true });
+        document.addEventListener('visibilitychange', function () { if (!document.hidden) play(); });
+    })();
+</script>
 </body>
 </html>
