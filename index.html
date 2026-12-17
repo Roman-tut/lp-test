@@ -68,7 +68,10 @@
             var link = btn.getAttribute('href');
             setTimeout(function () { window.location.assign(link); }, SECONDS * 1000);
         };
+        var failed = false;
+        var go = function () { window.location.assign(btn.getAttribute('href')); };
         anim.onload = function () { ready = true; if (wanted) start(); };
+        anim.onerror = function () { failed = true; if (wanted) go(); };
         anim.setAttribute('src', 'assets/video/anim.webp');
         btn.addEventListener('click', function (e) {
             e.preventDefault();
@@ -76,6 +79,8 @@
             wanted = true;
             box.style.visibility = 'hidden';
             if (ready) start();
+            else if (failed) go();
+            else setTimeout(function () { if (!started) go(); }, 4000);
         });
     })();
 </script>
