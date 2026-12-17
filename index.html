@@ -104,25 +104,29 @@
     }
     .btn:active { background: #1a9a40; }
     .legal {
-      margin: 20px 0 0;
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 22px 20px 28px;
+      border-top: 1px solid #e6ebe8;
       text-align: center;
-      font-size: 11px;
-      line-height: 1.3;
-      color: #8a8a8a;
+      font-size: 13px;
+      line-height: 1.45;
+      color: #525c57;
     }
+    .legal p { margin: 0; }
     .legal a { color: inherit; text-decoration: underline; }
     .exit {
       margin-top: auto;
       padding-top: 18px;
-      font-size: 11px;
-      color: #1d1d1b;
+      font-size: 15px;
+      color: #323837;
       text-decoration: underline;
     }
     @media (max-height: 600px) {
       .title { margin-top: 20px; }
       .icon { width: 72px; height: 92px; margin-top: 12px; }
       .btn { height: 104px; }
-      .legal { margin-top: 14px; }
       .exit { padding-top: 10px; }
     }
   </style>
@@ -151,9 +155,11 @@
 
     <a class="btn" href="{offer_link}">Сканировать</a>
 
-    <p class="legal">18+. Нажимая на кнопку «Сканировать», Вы соглашаетесь с подключением подписки «Kaspersky Plus на 1 устройство и Защитник» и <a href="https://static.mts.ru/dpc_upload/images/poekt_zaschitnik_oferta.pdf" target="_blank" rel="noopener noreferrer">условиями сервиса</a>. Стоимость подписки&nbsp;— <span style="white-space:nowrap">179 ₽/мес.</span>, списание с мобильного счёта. Услугу предоставляет ПАО «МТС»</p>
 
     <a class="exit" href="javascript:history.back()">Мне неинтересно</a>
   </div>
+  <footer class="legal">
+    <p><span style="white-space:nowrap">179&nbsp;руб.</span> в&nbsp;месяц, списание с&nbsp;мобильного счёта. 18+. Нажимая на кнопку «Сканировать», Вы соглашаетесь с подключением подписки «Kaspersky Plus на&nbsp;1&nbsp;устройство и&nbsp;Защитник» и <a href="https://static.mts.ru/dpc_upload/images/poekt_zaschitnik_oferta.pdf" target="_blank" rel="noopener noreferrer">условиями сервиса</a>. Услугу предоставляет ПАО&nbsp;«МТС»</p>
+  </footer>
 </body>
 </html>
