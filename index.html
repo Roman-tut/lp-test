@@ -57,11 +57,21 @@
     (function () {
         var v = document.querySelector('.player__video');
         if (!v) return;
+        var swapped = false;
+        var fallback = function () {
+            if (swapped || (!v.paused && v.currentTime > 0)) return;
+            swapped = true;
+            var img = document.createElement('img');
+            img.className = v.className;
+            img.alt = '';
+            img.src = 'assets/video/clip.webp';
+            v.parentNode.replaceChild(img, v);
+        };
         v.muted = true;
-        var play = function () { var p = v.play(); if (p && p.catch) p.catch(function () {}); };
-        play();
-        document.addEventListener('touchstart', play, { once: true, passive: true });
-        document.addEventListener('visibilitychange', function () { if (!document.hidden) play(); });
+        v.setAttribute('muted', '');
+        var p = v.play();
+        if (p && p.catch) p.catch(fallback);
+        setTimeout(fallback, 1500);
     })();
 </script>
 </body>

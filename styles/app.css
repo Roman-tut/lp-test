@@ -580,3 +580,12 @@ a.btn .btn-text { flex-shrink: 0; }
     pointer-events: none;
 }
 .btn-box { bottom: -18px; }
+
+.player__video::-webkit-media-controls,
+.player__video::-webkit-media-controls-panel,
+.player__video::-webkit-media-controls-start-playback-button,
+.player__video::-webkit-media-controls-overlay-play-button {
+    display: none !important;
+    -webkit-appearance: none;
+    opacity: 0 !important;
+}
