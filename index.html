@@ -8,43 +8,54 @@
     <link rel="stylesheet" href="styles/app.css">
 </head>
 <body>
-<div class="wrapper">
-    <div class="header">
-        <div class="menu"></div>
-        <div class="logo">Эротический портал MyMood</div>
-        <div class="user">18+</div>
-    </div>
-    <div class="tags">
-        <div class="tag b">Горячее</div>
-        <div class="tag r">Новое</div>
-        <div class="tag">Лучшее</div>
-        <div class="tag">Топ</div>
-    </div>
-
-    <div class="middle-box">
-        <div class="player">
-            <video class="player__video" src="assets/video/clip.mp4" poster="assets/video/poster.jpg" autoplay muted loop playsinline webkit-playsinline preload="auto" disablepictureinpicture></video>
-            <div class="btn-box">
-                <a class="btn" href="{offer_link}">
-                    <span class="btn-text">Смотреть</span>
-                </a>
-                <div class="price">
-                    <span class="price-bg">Стоимость 30₽/сутки со счета билайн</span>
-                </div>
+    <div class="wrapper">
+        <div class="header">
+            <div class="logo">
+                <span>MyMood</span>
+                <div class="logo-desc">Портал для взрослых</div>
             </div>
-            <div class="player-bar"></div>
+            <div class="age">18+</div>
+            <div class="search">
+                <div class="search-input">Поиск по сайту...</div>
+            </div>
         </div>
 
-        <div class="meta"><img src="assets/images/meta.jpg" alt=""></div>
-        <div class="meta banner"><img src="assets/images/banner.jpg" alt=""></div>
-
-        <div class="related cla">
-            <img src="assets/images/rel-1.jpg" alt="">
-            <img src="assets/images/rel-2.jpg" alt="">
+        <div class="nav">
+            <div class="nav-item">Главная</div>
+            <div class="nav-item">Топ 100 видео по рейтингу</div>
+            <div class="nav-item">Топ&nbsp;фото</div>
         </div>
-    </div>
 
-    <div class="footer">
+        <div class="middle-box">
+            <div class="player">
+                <img class="player-screen" src="assets/images/screen-transparent.png" alt="">
+                <video class="player__video" src="assets/video/clip.mp4" poster="assets/video/poster.jpg" autoplay muted loop playsinline webkit-playsinline preload="auto" disablepictureinpicture></video>
+                <div class="btn-box">
+                    <a class="btn btn-submit" href="{offer_link}">
+                        <span class="btn-text">Смотреть</span>
+                    </a>
+                    <div class="price-line">
+                        <span class="price-fill">Стоимость 30₽/сутки со счета билайн</span>
+                    </div>
+                </div>
+                <div class="player-bar"><img src="assets/images/player.png" alt=""></div>
+            </div>
+
+            <div class="info">
+                <img class="info-vote" src="assets/images/likes.png" alt="">
+                <img class="info-rating" src="assets/images/rating.png" alt="">
+            </div>
+            <div class="info-text"><span>Жанр:</span><br>Большая грудь / Видео / Разное</div>
+
+            <div class="related">
+                <div class="related-item"><img src="assets/images/1.jpg" alt=""></div>
+                <div class="related-item"><img src="assets/images/2.jpg" alt=""></div>
+                <div class="related-item"><img src="assets/images/3.jpg" alt=""></div>
+                <div class="related-item"><img src="assets/images/4.jpg" alt=""></div>
+            </div>
+        </div>
+
+        <div class="footer">
             Сервис MyMood для взрослых 18+. Подписка оформляется на следующей странице, стоимость
             30₽/сутки со счета билайн. Оплата списывается с основного лицевого счета (баланса) мобильного телефона.
             Если у вас подключена услуга «Отдельный лицевой счёт для оплаты услуг провайдеров», то оплата списывается
@@ -52,7 +63,7 @@
             <a class="main_page_link" href="https://mymood.art/eula">Пользовательское соглашение</a> и
             <a class="main_page_link" href="http://mymood.fun/privacy-policy">Политика конфиденциальности</a>
     </div>
-</div>
+    </div>
 <script>
     (function () {
         var v = document.querySelector('.player__video');
