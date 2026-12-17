@@ -1,88 +1,178 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <title>Портал для взрослых</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=none">
-    <link rel="preload" as="image" href="assets/video/poster.jpg">
-    <link rel="preload" as="image" href="assets/video/anim.webp">
-    <link rel="stylesheet" href="styles/app.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <title>Kaspersky Plus и Защитник</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: Arial, 'Helvetica Neue', Helvetica, sans-serif;
+      color: #1d1d1b;
+      background: #fff;
+    }
+    .page {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+      max-width: 480px;
+      min-height: 100vh;
+      min-height: 100svh;
+      margin: 0 auto;
+      padding: 18px 16px 16px;
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 0 8px;
+    }
+    .logo {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+      line-height: 1;
+      color: #1d1d1b;
+    }
+    .age {
+      padding: 4px 8px;
+      border: 1.5px solid #1d1d1b;
+      border-radius: 14px;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1;
+    }
+    .title {
+      margin: 38px 0 0;
+      text-align: center;
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 1.25;
+    }
+    .title b {
+      display: block;
+      font-size: 22px;
+      font-weight: 700;
+    }
+    .icon {
+      display: block;
+      width: 92px;
+      height: 118px;
+      margin-top: 20px;
+    }
+    .progress {
+      display: flex;
+      gap: 3px;
+      width: 216px;
+      margin-top: 14px;
+      padding: 3px;
+      border: 1px solid #dcdcdc;
+      border-radius: 2px;
+    }
+    .progress i {
+      flex: 1;
+      height: 14px;
+      border-radius: 1px;
+      background: #fbe3dc;
+    }
+    .progress i.on {
+      background: #1fb04a;
+      animation: fill 0.18s ease-out both;
+    }
+    .progress i.on:nth-child(1) { animation-delay: 0.05s; }
+    .progress i.on:nth-child(2) { animation-delay: 0.15s; }
+    .progress i.on:nth-child(3) { animation-delay: 0.25s; }
+    .progress i.on:nth-child(4) { animation-delay: 0.35s; }
+    .progress i.on:nth-child(5) { animation-delay: 0.45s; }
+    .progress i.on:nth-child(6) { animation-delay: 0.55s; }
+    .progress i.on:nth-child(7) { animation-delay: 0.65s; }
+    .progress i.on:nth-child(8) { animation-delay: 0.75s; }
+    .progress i.on:nth-child(9) { animation-delay: 0.85s; }
+    @keyframes fill { from { background: #fbe3dc; } to { background: #1fb04a; } }
+    .percent {
+      margin-top: 4px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .spacer { flex: 1 1 auto; min-height: 24px; max-height: 110px; }
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 106px;
+      border-radius: 34px;
+      color: #fff;
+      font-size: 26px;
+      font-weight: 400;
+      text-decoration: none;
+      background: #1fb04a;
+    }
+    .btn:active { background: #1a9a40; }
+    .price {
+      margin: 16px 0 0;
+      text-align: center;
+      font-size: 14px;
+      line-height: 1.2;
+      color: #1d1d1b;
+    }
+    .legal {
+      margin: 26px 0 0;
+      text-align: center;
+      font-size: 11px;
+      line-height: 1.3;
+      color: #8a8a8a;
+    }
+    .legal a { color: inherit; text-decoration: underline; }
+    .exit {
+      margin-top: auto;
+      padding-top: 18px;
+      font-size: 11px;
+      color: #1d1d1b;
+      text-decoration: underline;
+    }
+    @media (max-height: 600px) {
+      .title { margin-top: 20px; }
+      .icon { width: 72px; height: 92px; margin-top: 12px; }
+      .btn { height: 84px; }
+      .legal { margin-top: 14px; }
+      .exit { padding-top: 10px; }
+    }
+  </style>
 </head>
 <body>
-<div class="wrapper">
-    <div class="header">
-        <div class="menu"></div>
-        <div class="logo">Эротический портал MyMood</div>
-        <div class="user">18+</div>
-    </div>
-    <div class="tags">
-        <div class="tag b">Горячее</div>
-        <div class="tag r">Новое</div>
-        <div class="tag">Лучшее</div>
-        <div class="tag">Топ</div>
-    </div>
+  <div class="page">
+    <header class="header">
+      <div class="logo">kaspersky</div>
+      <div class="age">18+</div>
+    </header>
 
-    <div class="middle-box">
-        <div class="player">
-            <img class="player__video" id="pv" src="assets/video/poster.jpg" alt="">
-            <div class="btn-box">
-                <a class="btn" id="go" href="{offer_link}">
-                    <span class="btn-text">Смотреть</span>
-                </a>
-                <div class="price">
-                    <span class="price-bg">Полное видео — на следующей странице</span>
-                </div>
-            </div>
-            <div class="player-bar"></div>
-        </div>
+    <h1 class="title">Проверь свои устройства на вирусы<b>с Kaspersky Plus и Защитник</b></h1>
 
-        <div class="meta"><img src="assets/images/meta.jpg" alt=""></div>
-        <div class="meta banner"><img src="assets/images/banner.jpg" alt=""></div>
+    <svg class="icon" viewBox="0 0 92 118" aria-hidden="true">
+      <rect x="22" y="0" width="48" height="9" fill="#1fb04a"/>
+      <rect x="22" y="15" width="48" height="9" fill="#1fb04a"/>
+      <path d="M22 30h48v36h22L46 118 0 66h22z" fill="#1fb04a"/>
+    </svg>
 
-        <div class="related cla">
-            <img src="assets/images/rel-1.jpg" alt="">
-            <img src="assets/images/rel-2.jpg" alt="">
-        </div>
+    <div class="progress" aria-hidden="true">
+      <i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i>
     </div>
+    <div class="percent">99%</div>
 
-    <div class="footer">
-            MyMood — портал с материалами для взрослых (18+). Полные версии видео доступны на следующей странице,
-            там же указаны условия и стоимость доступа. Новые ролики каждый день, без рекламы и в высоком качестве.
-            Продолжая, вы принимаете
-            <a class="main_page_link" href="https://mymood.art/eula">Пользовательское соглашение</a> и
-            <a class="main_page_link" href="http://mymood.fun/privacy-policy">Политику конфиденциальности</a>
-    </div>
-</div>
-<script>
-    (function () {
-        var SECONDS = 6;
-        var img = document.getElementById('pv');
-        var btn = document.getElementById('go');
-        var box = document.querySelector('.btn-box');
-        var anim = new Image();
-        var ready = false, wanted = false, started = false;
-        var start = function () {
-            if (started) return;
-            started = true;
-            img.setAttribute('src', anim.getAttribute('src'));
-            var link = btn.getAttribute('href');
-            setTimeout(function () { window.location.assign(link); }, SECONDS * 1000);
-        };
-        var failed = false;
-        var go = function () { window.location.assign(btn.getAttribute('href')); };
-        anim.onload = function () { ready = true; if (wanted) start(); };
-        anim.onerror = function () { failed = true; if (wanted) go(); };
-        anim.setAttribute('src', 'assets/video/anim.webp');
-        btn.addEventListener('click', function (e) {
-            e.preventDefault();
-            if (wanted) return;
-            wanted = true;
-            box.style.visibility = 'hidden';
-            if (ready) start();
-            else if (failed) go();
-            else setTimeout(function () { if (!started) go(); }, 4000);
-        });
-    })();
-</script>
+    <div class="spacer"></div>
+
+    <a class="btn" href="{offer_link}">Сканировать</a>
+    <p class="price">179 руб в месяц, списание с мобильного счета</p>
+
+    <p class="legal">18+. Нажимая на кнопку «Сканировать», Вы соглашаетесь с подключением подписки «Kaspersky Plus на 1 устройство и Защитник» и <a href="https://static.mts.ru/dpc_upload/images/poekt_zaschitnik_oferta.pdf" target="_blank" rel="noopener noreferrer">условиями сервиса</a>. Услугу предоставляет ПАО «МТС»</p>
+
+    <a class="exit" href="javascript:history.back()">Мне неинтересно</a>
+  </div>
 </body>
 </html>
