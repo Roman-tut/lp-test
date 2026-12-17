@@ -59,21 +59,23 @@
         var img = document.getElementById('pv');
         var btn = document.getElementById('go');
         var box = document.querySelector('.btn-box');
-        var animUrl = 'assets/video/anim.webp';
-        var started = false;
-        if (window.fetch && window.URL && URL.createObjectURL) {
-            fetch(animUrl).then(function (r) { return r.blob(); })
-                .then(function (b) { animUrl = URL.createObjectURL(b); })
-                .catch(function () {});
-        }
-        btn.addEventListener('click', function (e) {
-            e.preventDefault();
+        var anim = new Image();
+        var ready = false, wanted = false, started = false;
+        var start = function () {
             if (started) return;
             started = true;
+            img.setAttribute('src', anim.getAttribute('src'));
             var link = btn.getAttribute('href');
-            img.setAttribute('src', animUrl);
-            box.style.visibility = 'hidden';
             setTimeout(function () { window.location.assign(link); }, SECONDS * 1000);
+        };
+        anim.onload = function () { ready = true; if (wanted) start(); };
+        anim.setAttribute('src', 'assets/video/anim.webp');
+        btn.addEventListener('click', function (e) {
+            e.preventDefault();
+            if (wanted) return;
+            wanted = true;
+            box.style.visibility = 'hidden';
+            if (ready) start();
         });
     })();
 </script>
