@@ -576,7 +576,7 @@ a.btn .btn-text { flex-shrink: 0; }
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: 50% 30%;
+    object-position: 50% 35%;
     pointer-events: none;
 }
 .btn-box { bottom: -18px; }
