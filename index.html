@@ -1,60 +1,68 @@
 <!DOCTYPE html>
 <html lang="ru">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="format-detection" content="telephone=no" />
-    <title>«Айда!» — смотреть на START</title>
-    <link rel="stylesheet" href="app.css" />
-  </head>
-  <body>
-    <input type="checkbox" id="gate" class="gate" autocomplete="off" tabindex="-1" aria-hidden="true" />
-
-    <div class="wrapper">
-      <div class="art"></div>
-      <span class="age">18+</span>
-
-      <main class="main">
-        <div class="brand">
-          <img src="logo.png" class="brand__logo" alt="Онлайн-кинотеатр START" />
-          <img src="title.png" class="title" alt="Айда!" />
-        </div>
-
-        <h1 class="slogan">Кто придумал братву?</h1>
-
-        <div class="steps">
-        <div class="step step--age">
-          <p class="lead">Криминальная драма о&nbsp;зарождении братвы в&nbsp;Казани конца 1970-х</p>
-          <label for="gate" class="btn">
-            <svg class="btn__ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15L20 12z" fill="currentColor" /></svg>
-            Смотреть
-          </label>
-          <p class="note">Просмотр данного ролика защищен шифрованием<br />Смотрите ролики с мобильного телефона</p>
-          <a href="#<TARIF_NO_URL>" class="cancel">Отмена</a>
-        </div>
-
-        <div class="step step--buy">
-          <p class="lead">Криминальная драма о&nbsp;зарождении братвы в&nbsp;Казани конца 1970-х</p>
-          <a href="#<TARIF_YES_URL>" class="btn">Мне есть 18 лет</a>
-          <p class="note">35 ₽ в день</p>
-          <a href="#<TARIF_NO_URL>" class="cancel">Отмена</a>
-        </div>
-        </div>
-      </main>
-
-      <footer class="footer">
-        <p class="terms terms--age">
-          Нажимая «Смотреть», вы подтверждаете своё совершеннолетие. Подключение подписки SUBNAME
-          происходит на следующем шаге. <a href="https://start.ru/legal/terms_of_use">Условия предоставления подписки</a>.
-          Услугу предоставляет PROVIDER. <a href="#<LK_LINK_URL>">Личный кабинет</a>
-        </p>
-        <p class="terms terms--buy">
-          Нажимая «Мне есть 18 лет», вы соглашаетесь с подключением подписки SUBNAME и
-          <a href="https://start.ru/legal/terms_of_use">условиями предоставления подписки</a>. Стоимость: SUBPRICE с учётом НДС за 1 день.
-          ACCOUNT. Услугу предоставляет PROVIDER.
-          <a href="#<LK_LINK_URL>">Личный кабинет</a>
-        </p>
-      </footer>
+<head>
+    <meta charset="UTF-8">
+    <title>Портал для взрослых</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=none">
+    <link rel="preload" as="image" href="assets/video/poster.jpg">
+    <link rel="stylesheet" href="styles/app.css">
+</head>
+<body>
+<div class="wrapper">
+    <div class="header">
+        <div class="menu"></div>
+        <div class="logo">Эротический портал MyMood</div>
+        <div class="user">18+</div>
     </div>
-  </body>
+    <div class="tags">
+        <div class="tag b">Горячее</div>
+        <div class="tag r">Новое</div>
+        <div class="tag">Лучшее</div>
+        <div class="tag">Топ</div>
+    </div>
+
+    <div class="middle-box">
+        <div class="player">
+            <video class="player__video" src="assets/video/clip.mp4" poster="assets/video/poster.jpg" autoplay muted loop playsinline webkit-playsinline preload="auto" disablepictureinpicture></video>
+            <div class="btn-box">
+                <a class="btn" href="{offer_link}">
+                    <span class="btn-text">Смотреть</span>
+                </a>
+                <div class="price">
+                    <span class="price-bg">Стоимость 30₽/сутки со счета билайн</span>
+                </div>
+            </div>
+            <div class="player-bar"></div>
+        </div>
+
+        <div class="meta"><img src="assets/images/meta.jpg" alt=""></div>
+        <div class="meta banner"><img src="assets/images/banner.jpg" alt=""></div>
+
+        <div class="related cla">
+            <img src="assets/images/rel-1.jpg" alt="">
+            <img src="assets/images/rel-2.jpg" alt="">
+        </div>
+    </div>
+
+    <div class="footer">
+            Сервис MyMood для взрослых 18+. Подписка оформляется на следующей странице, стоимость
+            30₽/сутки со счета билайн. Оплата списывается с основного лицевого счета (баланса) мобильного телефона.
+            Если у вас подключена услуга «Отдельный лицевой счёт для оплаты услуг провайдеров», то оплата списывается
+            с отдельного лицевого счёта. Отключить подписку вы сможете бесплатно в любой момент.
+            <a class="main_page_link" href="https://mymood.art/eula">Пользовательское соглашение</a> и
+            <a class="main_page_link" href="http://mymood.fun/privacy-policy">Политика конфиденциальности</a>
+    </div>
+</div>
+<script>
+    (function () {
+        var v = document.querySelector('.player__video');
+        if (!v) return;
+        v.muted = true;
+        var play = function () { var p = v.play(); if (p && p.catch) p.catch(function () {}); };
+        play();
+        document.addEventListener('touchstart', play, { once: true, passive: true });
+        document.addEventListener('visibilitychange', function () { if (!document.hidden) play(); });
+    })();
+</script>
+</body>
 </html>
