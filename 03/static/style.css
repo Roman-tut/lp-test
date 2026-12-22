@@ -59,6 +59,7 @@ a{color:#f90;text-decoration:none}
 .ctl .knob{background:#f90}
 
 .page{max-width:600px;margin:0 auto}
+@media (max-width:299px){.cap{white-space:normal;overflow:visible;text-overflow:clip;height:auto;line-height:1.2}}
 @media (max-width:369px){.cta{padding:0 10px;font-size:min(32px,calc((80vw - 20px)/8.1))}}
 @media (max-width:339px){.ctl{display:none}}
 @media (orientation:landscape) and (max-height:560px){
