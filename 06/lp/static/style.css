@@ -21,7 +21,7 @@ svg{display:block}
 .player{position:relative;flex:none;height:min(75vw,38vh);background:#000;cursor:pointer;overflow:hidden}
 .player .pv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
 .mid{position:absolute;z-index:5;left:10%;right:10%;bottom:6px}
-.cta{position:relative;overflow:hidden;width:100%;height:min(28vh,calc(min(75vw,38vh) - 14px));height:min(29svh,calc(min(75vw,38vh) - 14px));box-sizing:border-box;padding:0;margin:0;display:flex;align-items:center;justify-content:center;gap:12px;border:2px solid rgba(255,255,255,.92);border-radius:10px;background:rgba(242,56,90,.82);box-shadow:0 4px 14px rgba(0,0,0,.45);color:#fff;font:700 32px/1.1 Arial,sans-serif;white-space:nowrap;cursor:pointer;-webkit-appearance:none;appearance:none}
+.cta{position:relative;overflow:hidden;width:100%;height:min(19vh,calc(min(75vw,38vh) - 14px));height:min(19.9svh,calc(min(75vw,38vh) - 14px));box-sizing:border-box;padding:0;margin:0;display:flex;align-items:center;justify-content:center;gap:12px;border:2px solid rgba(255,255,255,.92);border-radius:10px;background:rgba(242,56,90,.82);box-shadow:0 4px 14px rgba(0,0,0,.45);color:#fff;font:700 32px/1.1 Arial,sans-serif;white-space:nowrap;cursor:pointer;-webkit-appearance:none;appearance:none}
 .cta svg{width:.85em;height:.85em;fill:#fff}
 .cta.wait svg{display:none}
 @media (max-width:389px){.cta svg{display:none}}
@@ -62,14 +62,14 @@ svg{display:block}
 
 .page{max-width:600px;margin:0 auto}
 .player{flex:1 1 auto;height:auto;min-height:min(75vw,38vh,450px)}
-.cta{height:min(28vh,calc(min(75vw,38vh,450px) - 14px));height:min(29svh,calc(min(75vw,38vh,450px) - 14px))}
+.cta{height:min(19vh,calc(min(75vw,38vh,450px) - 14px));height:min(19.9svh,calc(min(75vw,38vh,450px) - 14px))}
 @media (max-width:339px){.cta,.cta *{white-space:normal!important;line-height:1.05}.cta{padding:0 10px}.ctl{display:none}}
 @media (orientation:landscape) and (max-height:560px){
 .page{max-width:none}
 .hd{height:42px}
 .mn,.card{display:none}
 .player{flex:1 1 auto;height:auto;min-height:0}
-.mid{left:10%;right:10%;top:auto;bottom:8px;height:calc((100% - 20px)*.8);max-height:29svh}
+.mid{left:10%;right:10%;top:auto;bottom:8px;height:calc((100% - 20px)*.8);max-height:19.9svh}
 .cta{height:100%}
 }
 .legal p{margin:0}
