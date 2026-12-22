@@ -23,6 +23,10 @@ a{color:#f90;text-decoration:none}
 .logo.mm{flex-direction:column;align-items:flex-start;justify-content:center;box-sizing:border-box;padding-top:4px}
 .logo.mm b{font:italic 900 clamp(22px,3.6vh,32px)/1 "Arial Black",Impact,sans-serif;letter-spacing:1px;background:linear-gradient(#ffd25a,#f7941d 55%,#c85a00);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:1px #4a2400}
 .logo.mm small{margin-top:2px;font:clamp(10px,1.3vh,12px)/1 arial,sans-serif;color:#f90}
+.logo.mm{height:clamp(54px,8.2vh,66px)}
+.logo.mm img{width:auto;height:clamp(24px,3.7vh,30px);max-width:62%;object-fit:contain;object-position:left center}
+.logo.mm.os{padding-bottom:4px}
+.logo.os small{margin-top:3px;font:400 16px/1 'Open Sans',sans-serif;letter-spacing:0;color:#f90;white-space:nowrap}
 .cta.wait .tri{display:none}
 .cta .tri{display:block;width:0;height:0;border-style:solid;border-width:.6em 0 .6em 1em;border-color:transparent transparent transparent #fff}
 .cap{flex:none;margin:0;padding:3px 6px 5px;text-align:center;font:400 17px/1.2 arial,sans-serif;color:#bdbdbd;background:#000;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -66,6 +70,7 @@ a{color:#f90;text-decoration:none}
 .page{max-width:none}
 .logo{height:42px}
 .logo img{width:170px}
+.logo.mm img{width:auto;height:24px}.logo.os small{display:none}.logo.mm{height:42px;padding-top:0}
 .logo.mm b{font-size:22px}
 .age{top:6px}
 .burger{top:2px}
