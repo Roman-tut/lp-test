@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ru" style="background:#000">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#000000">
+<title>Видео 18+</title>
+<link rel="preload" as="image" href="./static/anim.webp" fetchpriority="high">
+<link rel="preload" as="image" href="./static/still.jpg">
+<link rel="stylesheet" href="./static/style.css">
+</head>
+<body>
+<div class="page">
+  <div class="hh">
+    <a class="logo" href="#"><img src="./static/logo.png" alt=""></a>
+    <div class="age">18+</div>
+    <div class="burger"><i></i><i></i><i></i></div>
+    <nav class="nav"><a href="#">Видео</a><a href="#">Гифки</a><a href="#">Модели</a><a href="#">Блог</a></nav>
+  </div>
+  <div class="content">
+    <div class="player">
+      <img class="pv" id="pv" src="./static/anim.webp" data-still="./static/still.jpg" alt="">
+      <div class="qc"><span>LQ</span><span>SD</span><span class="on">HQ</span><span>HD</span><span>1080p</span></div>
+      <div class="cta" id="go"><span id="lbl">Продолжить</span><i class="tri"></i></div>
+      <div class="ctl"><span class="cb"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z"/></svg></span><span class="prog" style="visibility:hidden"></span><span class="cb"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-6.5 6.5M10 20H4v-6M4 20l6.5-6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+    </div>
+    <p class="cap">Просмотр 18+ / строго для взрослых</p>
+    <div class="vd">
+      <h2>Сняла кофточку прямо перед камерой</h2>
+      <div class="fav">1284 <i></i></div>
+    </div>
+    <div class="ex">
+      <div class="rate"><i class="up"></i><b>92%</b><small>Голосов: 2335</small><i class="dn"></i></div>
+      <div class="cats"><span>Категории:</span><a>Домашнее</a><a>Брюнетки</a><a>Красивые</a><a>Премиум</a></div>
+      <div class="desc">Домашнее видео: медленно расстёгивает кофточку и не сводит глаз с камеры. Полная версия в HD.</div>
+    </div>
+    <div class="legal"><div>Данный сайт предоставляет доступ к материалу, информации, контенту откровенно сексуального характера. Доступ к данному сайту имеют лишь лица, достигшие 18-летнего возраста или достигшие совершеннолетия в своей юрисдикции. Вход на данный сайт запрещен, если Вам нет 18 лет. Нажимая кнопку Продолжить, Вы подтверждаете, что Вам больше 18 лет или Вы достигли возраста совершеннолетия в своей стране, принимаете <a href="https://mymood.art/eula">Пользовательское соглашение</a> и <a href="http://mymood.fun/privacy-policy">Политику конфиденциальности</a></div><div class="gh" aria-hidden="true"><p>Оплата списывается с основного лицевого счета (баланса) мобильного телефона. Если у вас подключена услуга «Отдельный лицевой счёт для оплаты услуг провайдеров», то оплата за сервисы контент-провайдеров списывается с отдельного лицевого счёта (баланса) мобильного телефона». Отключить подписку вы сможете бесплатно в любой момент. Нажимая кнопку Смотреть вы подписываетесь на сервис MyMood, принимаете <a href="https://mymood.art/eula">Пользовательское соглашение</a> и <a href="http://mymood.fun/privacy-policy">Политику конфиденциальности</a></p></div></div>
+  </div>
+</div>
+<a id="offer-link" href="/04/lp/" hidden></a>
+<script>
+(function () {
+  var SEC = 4, BAR = 10;
+  var pv = document.getElementById('pv');
+  var btn = document.getElementById('go');
+  var lbl = document.querySelector('#lbl');
+  var tri = null;
+  var link = document.getElementById('offer-link').getAttribute('href');
+  var still = new Image();
+  still.setAttribute('src', pv.getAttribute('data-still'));
+  var ready = false, gone = false, n = SEC;
+  var text = lbl.textContent;
+  btn.classList.add('wait');
+  lbl.style.fontSize = '.82em';
+  lbl.style.whiteSpace = 'nowrap';
+  lbl.textContent = 'Пропустить через ' + n;
+  var bar = document.createElement('i');
+  bar.style.cssText = 'position:absolute;left:0;bottom:0;height:5px;width:0;pointer-events:none;background:' + '#ffcc00' + ';transition:width ' + BAR + 's linear';
+  if (getComputedStyle(btn).position === 'static') btn.style.position = 'relative';
+  btn.style.overflow = 'hidden';
+  btn.appendChild(bar);
+  requestAnimationFrame(function () { requestAnimationFrame(function () { bar.style.width = '100%'; }); });
+  var iv = setInterval(function () {
+    n--;
+    if (n > 0) { lbl.textContent = 'Пропустить через ' + n; return; }
+    clearInterval(iv);
+    ready = true;
+    lbl.textContent = text;
+    lbl.style.fontSize = '';
+    lbl.style.whiteSpace = '';
+    btn.classList.remove('wait');
+    if (tri) tri.style.display = '';
+  }, 1000);
+  btn.addEventListener('click', function () {
+    if (!ready || gone) return;
+    gone = true;
+    pv.setAttribute('src', still.getAttribute('src'));
+    requestAnimationFrame(function () { window.location.assign(link); });
+  });
+})();
+</script>
+</body>
+</html>
