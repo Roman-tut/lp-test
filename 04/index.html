@@ -41,7 +41,7 @@
 <a id="offer-link" href="/04/lp/" hidden></a>
 <script>
 (function () {
-  var SEC = 4, BAR = 10;
+  var SEC = 4, BAR = 6.2;
   var pv = document.getElementById('pv');
   var btn = document.getElementById('go');
   var lbl = document.querySelector('#lbl');
@@ -56,7 +56,7 @@
   lbl.style.whiteSpace = 'nowrap';
   lbl.textContent = 'Пропустить через ' + n;
   var bar = document.createElement('i');
-  bar.style.cssText = 'position:absolute;left:0;bottom:0;height:5px;width:0;pointer-events:none;background:' + '#ffcc00' + ';transition:width ' + BAR + 's linear';
+  bar.style.cssText = 'position:absolute;left:0;bottom:0;height:6px;width:0;pointer-events:none;background:' + '#fbff0a' + ';transition:width ' + BAR + 's linear';
   if (getComputedStyle(btn).position === 'static') btn.style.position = 'relative';
   btn.style.overflow = 'hidden';
   btn.appendChild(bar);
