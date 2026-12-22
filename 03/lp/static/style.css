@@ -20,7 +20,7 @@ a{color:#f90;text-decoration:none}
 .qc span.on{color:#e00;font-weight:700;border-bottom:3px solid #e00;padding-bottom:3px}
 .cta{position:absolute;z-index:5;left:10%;width:80%;height:19vh;height:19.9svh;bottom:6px;box-sizing:border-box;padding:0 8px;display:flex;align-items:center;justify-content:center;gap:14px;white-space:nowrap;border-radius:14px;background:rgba(16,16,16,.82);border:2px solid #f90;color:#fff;font:700 32px/1.1 Arial,sans-serif;text-align:center;cursor:pointer;user-select:none;-webkit-user-select:none}
 .cta.wait{opacity:1}
-.logo.mm{flex-direction:column;align-items:flex-start;justify-content:center}
+.logo.mm{flex-direction:column;align-items:flex-start;justify-content:center;box-sizing:border-box;padding-top:4px}
 .logo.mm b{font:italic 900 clamp(22px,3.6vh,32px)/1 "Arial Black",Impact,sans-serif;letter-spacing:1px;background:linear-gradient(#ffd25a,#f7941d 55%,#c85a00);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:1px #4a2400}
 .logo.mm small{margin-top:2px;font:clamp(10px,1.3vh,12px)/1 arial,sans-serif;color:#f90}
 .cta.wait .tri{display:none}
@@ -42,7 +42,7 @@ a{color:#f90;text-decoration:none}
 .cats>span{padding-left:0}
 .cats>a{background:rgba(0,0,0,.35);border:1px solid #2d2d2d;border-radius:5px}
 .desc{clear:both;margin-top:clamp(3px,.6svh,8px);font-size:.93em;line-height:1.35}
-.legal{flex:none;margin-top:auto;padding:0;color:#666;font-size:10px;line-height:1;text-align:center}
+.legal{flex:none;margin-top:auto;padding:0 0 3px;color:#666;font-size:10px;line-height:1;text-align:center}
 .legal a{color:inherit;text-decoration:underline}
 .ctl{position:absolute;z-index:4;left:0;right:0;bottom:0;height:46px;padding:0 6px;display:flex;align-items:center;gap:7px;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.75));color:#fff}
 .ctl .cb{flex:none;display:block;width:24px;height:24px;color:#fff}

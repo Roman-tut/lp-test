@@ -40,5 +40,5 @@ document.getElementById('s1').addEventListener('click', function () {
   document.getElementById('s2').hidden = false;
 });
 </script>
-</body>
+<script id="fit">(function(){function f(){var L=document.querySelector('.legal');if(!L)return;var t=L.getBoundingClientRect().top-12;document.querySelectorAll('.card>*,.card .row>a').forEach(function(e){e.style.visibility=''});document.querySelectorAll('.card>*,.card .row>a').forEach(function(e){if(e.getBoundingClientRect().bottom>t+1)e.style.visibility='hidden'})}addEventListener('load',function(){f();setTimeout(f,300)});addEventListener('resize',f);if(document.fonts)document.fonts.ready.then(f)})();</script></body>
 </html>

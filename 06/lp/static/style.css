@@ -57,7 +57,7 @@ svg{display:block}
 .btns a{display:flex;align-items:center;justify-content:center;gap:7px;height:clamp(32px,4.6vh,44px);padding:0 16px;border-radius:7px;background:#000;border:1px solid #1e1e21;font:700 clamp(14px,1.9vh,17px)/1 Arial,sans-serif}
 .btns a.r{margin-left:auto}
 .btns svg{width:20px;height:20px;fill:#fff}
-.legal{flex:none;margin-top:auto;padding:0;color:#666;font-size:10px;line-height:1;text-align:center}
+.legal{flex:none;margin-top:auto;padding:0 0 3px;color:#666;font-size:10px;line-height:1;text-align:center}
 .legal a{color:inherit;text-decoration:underline}
 
 .page{max-width:600px;margin:0 auto}
