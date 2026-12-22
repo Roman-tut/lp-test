@@ -18,7 +18,7 @@ a{color:#f90;text-decoration:none}
 @media (max-height:700px){.qc{display:none}}
 @media (max-width:389px){.cta .tri{display:none!important}}
 .qc span.on{color:#e00;font-weight:700;border-bottom:3px solid #e00;padding-bottom:3px}
-.cta{position:absolute;z-index:5;left:10%;width:80%;height:24vh;bottom:6px;box-sizing:border-box;padding:0 8px;display:flex;align-items:center;justify-content:center;gap:14px;white-space:nowrap;border-radius:14px;background:rgba(16,16,16,.82);border:2px solid #f90;color:#fff;font:700 32px/1.1 Arial,sans-serif;text-align:center;cursor:pointer;user-select:none;-webkit-user-select:none}
+.cta{position:absolute;z-index:5;left:10%;width:80%;height:28vh;height:29svh;bottom:6px;box-sizing:border-box;padding:0 8px;display:flex;align-items:center;justify-content:center;gap:14px;white-space:nowrap;border-radius:14px;background:rgba(16,16,16,.82);border:2px solid #f90;color:#fff;font:700 32px/1.1 Arial,sans-serif;text-align:center;cursor:pointer;user-select:none;-webkit-user-select:none}
 .cta.wait{opacity:1}
 .logo.mm{flex-direction:column;align-items:flex-start;justify-content:center}
 .logo.mm b{font:italic 900 clamp(22px,3.6vh,32px)/1 "Arial Black",Impact,sans-serif;letter-spacing:1px;background:linear-gradient(#ffd25a,#f7941d 55%,#c85a00);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:1px #4a2400}
@@ -59,7 +59,7 @@ a{color:#f90;text-decoration:none}
 .ctl .knob{background:#f90}
 
 .page{max-width:600px;margin:0 auto}
-@media (max-width:339px){.cta{left:5%;width:90%}.ctl{display:none}}
+@media (max-width:339px){.cta{white-space:normal;line-height:1.05}.ctl{display:none}}
 @media (orientation:landscape) and (max-height:560px){
 .page{max-width:none}
 .logo{height:42px}
@@ -72,7 +72,7 @@ a{color:#f90;text-decoration:none}
 .qc span{padding:4px 0;font-size:13px}
 .content{margin-top:0}
 .player{min-height:0}
-.cta{left:10%;width:80%;top:auto;bottom:8px;height:calc((100% - 44px)*.8)}
+.cta{left:10%;width:80%;top:auto;bottom:8px;height:calc((100% - 44px)*.8);max-height:29svh}
 }
 .legal p{margin:0}
 .legal{display:grid}
