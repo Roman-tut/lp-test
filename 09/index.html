@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Портал для взрослых</title>
+    <link rel="icon" type="image/png" href="assets/images/favicon.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=none">
+    <link rel="preload" as="image" href="assets/images/anim.webp">
+    <link rel="preload" as="image" href="assets/images/still.jpg">
+    <link rel="stylesheet" href="styles/app.css">
+<style>.btn.wait{opacity:.9}</style>
+</head>
+<body>
+    <div class="wrapper">
+        <div class="header">
+            <div class="menu"></div>
+            <div class="logo">Эротический портал MyMood</div>
+            <div class="user">18+</div>
+        </div>
+        <div class="tags">
+            <div class="tag b">Горячее</div>
+            <div class="tag r">Новое</div>
+            <div class="tag">Лучшее</div>
+            <div class="tag">Топ</div>
+        </div>
+
+        <div class="middle-box">
+            <div class="player">
+                <img class="player__still" id="pv" src="assets/images/anim.webp" data-still="assets/images/still.jpg" alt="">
+                <div class="btn-box">
+                    <button class="btn" id="go">
+                        <span class="btn-text1">Продолжить</span>
+                    </button>
+                    <div class="price">
+                        <span class="price-bg">Просмотр 18+ / строго для взрослых</span>
+                    </div>
+                </div>
+                <div class="player-bar"></div>
+            </div>
+
+            <div class="meta"><img src="assets/images/meta.jpg" alt=""></div>
+            <div class="meta banner"><img src="assets/images/banner.jpg" alt=""></div>
+
+            <div class="related cla">
+                <img src="assets/images/rel-1.jpg" alt="">
+                <img src="assets/images/rel-2.jpg" alt="">
+            </div>
+        </div>
+
+        <footer class="footer footer__default">
+            <div class="container footer__container">
+                <p class="footer__text">
+                    Доступ к сервису от 18 лет, нажатием на кнопку ”подтверждаю” вы подтверждаете свое совершеннолетие
+                </p>
+            </div>
+        </footer>
+        <div class="footer" id="offer-terms">
+            Данный сайт предоставляет доступ к материалу, информации, контенту откровенно сексуального характера. Доступ к данному сайту имеют лишь лица, достигшие 18-летнего возраста или достигшие совершеннолетия в своей юрисдикции. Вход на данный сайт запрещен, если Вам нет 18 лет. Нажимая кнопку Продолжить, Вы подтверждаете, что Вам больше 18 лет или Вы достигли возраста совершеннолетия в своей стране, принимаете
+            <a class="main_page_link" href="https://mymood.art/eula">Пользовательское соглашение</a> и
+            <a class="main_page_link" href="http://mymood.fun/privacy-policy">Политику конфиденциальности</a>
+        </div>
+</div>
+<a id="offer-link" href="/09/lp/" hidden></a>
+<script>
+(function () {
+  var SEC = 4, BAR = 6.2;
+  var pv = document.getElementById('pv');
+  var btn = document.getElementById('go');
+  var lbl = document.querySelector('#go .btn-text1');
+  var tri = null;
+  var link = document.getElementById('offer-link').getAttribute('href');
+  var still = new Image();
+  still.setAttribute('src', pv.getAttribute('data-still'));
+  var ready = false, gone = false, n = SEC;
+  var text = lbl.textContent;
+  btn.classList.add('wait');
+  lbl.style.fontSize = '.82em';
+  lbl.style.whiteSpace = 'nowrap';
+  lbl.textContent = 'Пропустить через ' + n;
+  var bar = document.createElement('i');
+  bar.style.cssText = 'position:absolute;left:0;bottom:0;height:6px;width:0;pointer-events:none;background:' + '#fbff0a' + ';transition:width ' + BAR + 's linear';
+  if (getComputedStyle(btn).position === 'static') btn.style.position = 'relative';
+  btn.style.overflow = 'hidden';
+  btn.appendChild(bar);
+  requestAnimationFrame(function () { requestAnimationFrame(function () { bar.style.width = '100%'; }); });
+  var iv = setInterval(function () {
+    n--;
+    if (n > 0) { lbl.textContent = 'Пропустить через ' + n; return; }
+    clearInterval(iv);
+    ready = true;
+    lbl.textContent = text;
+    lbl.style.fontSize = '';
+    lbl.style.whiteSpace = '';
+    btn.classList.remove('wait');
+    if (tri) tri.style.display = '';
+  }, 1000);
+  btn.addEventListener('click', function () {
+    if (!ready || gone) return;
+    gone = true;
+    pv.setAttribute('src', still.getAttribute('src'));
+    requestAnimationFrame(function () { window.location.assign(link); });
+  });
+})();
+</script>
+</body>
+</html>

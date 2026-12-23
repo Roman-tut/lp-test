@@ -79,7 +79,7 @@ a{color:#f90;text-decoration:none}
 .qc span{padding:4px 0;font-size:13px}
 .content{margin-top:0}
 .player{min-height:0}
-.cta{left:10%;width:80%;top:auto;bottom:8px;height:calc((100% - 44px)*.8);max-height:24.9svh}
+.cta{left:10%;width:80%;top:auto;bottom:8px;height:calc((100% - 44px)*.8);max-height:19.9svh}
 }
 .legal p{margin:0}
 .legal{display:grid}

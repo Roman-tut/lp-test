@@ -2,6 +2,7 @@
 <html lang="ru" style="background:#000">
 <head>
 <meta charset="UTF-8">
+<link rel="icon" type="image/png" href="./static/favicon.png">
 <meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0b0b0c">
@@ -74,13 +75,6 @@
     pv.setAttribute('src', still.getAttribute('src'));
     requestAnimationFrame(function () { window.location.assign(link); });
   });
-})();
-</script>
-<script>
-(function () {
-  var go = document.getElementById('go');
-  var fire = function (e) { if (e.target.closest('#go')) return; go.click(); };
-  document.getElementById('pl').addEventListener('click', fire);
 })();
 </script>
 </body>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Портал для взрослых</title>
+    <link rel="icon" type="image/png" href="assets/images/favicon.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=none">
+    <meta http-equiv="X-UA-Compatible" content="IE=7">
+    <meta name="author" content="marazmen">
+    <link rel="preload" as="image" href="assets/images/still.jpg">
+    <link rel="stylesheet" href="styles/app.css">
+    <script src="https://cdn.jsdelivr.net/npm/vue@2"></script>
+    <script src="https://cdn.jsdelivr.net/npm/v-mask/dist/v-mask.min.js"></script>
+</head>
+<body>
+<div id="app">
+    <div class="wrapper">
+        <div class="header">
+            <div class="logo">
+                <span>MyMood</span>
+                <div class="logo-desc">Портал для взрослых</div>
+            </div>
+            <div class="age">18+</div>
+            <div class="search">
+                <div class="search-input">Поиск по сайту...</div>
+            </div>
+        </div>
+
+        <div class="nav">
+            <div class="nav-item">Главная</div>
+            <div class="nav-item">Топ 100 видео по рейтингу</div>
+            <div class="nav-item">Топ&nbsp;фото</div>
+        </div>
+
+        <div class="middle-box">
+            <div class="player">
+                <img class="player-screen" src="assets/images/screen-transparent.png" alt="">
+                <img class="player-still" src="assets/images/still.jpg" alt="">
+				<div class="btn-box" v-show="!ageConfirm">
+					<button class="btn btn-submit" @click="toggleView" v-show="!ageConfirm">
+						Подтвердить cовершеннолетие
+					</button>
+					<div class="price-line">
+						<span class="price-fill" v-show="!ageConfirm">Стоимость 30₽/сутки со счета билайн</span>
+					</div>
+				</div>
+				<div class="btn-box" v-if="ageConfirm" v-cloak>
+					<a class="btn btn-submit" href="#" ref="offerLink" aria-describedby="offer-price offer-terms">
+						<span class="btn-text">Смотреть</span>
+					</a>
+					<div class="price-line" id="offer-price">
+						<span class="price-fill">Стоимость 30₽/сутки со счета билайн</span>
+					</div>
+				</div>
+                <div class="player-bar"><img src="assets/images/player.png" alt=""></div>
+            </div>
+
+            <div class="info">
+                <img class="info-vote" src="assets/images/likes.png" alt="">
+                <img class="info-rating" src="assets/images/rating.png" alt="">
+            </div>
+
+            <div class="related">
+                <div class="related-item"><img src="assets/images/1.jpg" alt=""></div>
+                <div class="related-item"><img src="assets/images/2.jpg" alt=""></div>
+                <div class="related-item"><img src="assets/images/3.jpg" alt=""></div>
+                <div class="related-item"><img src="assets/images/4.jpg" alt=""></div>
+            </div>
+        </div>
+
+        <div class="footer" id="offer-terms">
+            Оплата списывается с основного лицевого счета (баланса) мобильного телефона.
+            Если у вас подключена услуга «Отдельный лицевой счёт для оплаты услуг провайдеров»,
+            то оплата за сервисы контент-провайдеров списывается с отдельного лицевого счёта (баланса) мобильного телефона».
+            Отключить подписку вы сможете бесплатно в любой момент. Нажимая
+            кнопку Смотреть вы подписываетесь на сервис MyMood, принимаете <a href="https://mymood.art/eula" class="main_page_link">Пользовательское
+            соглашение</a>
+            и <a href="http://mymood.fun/privacy-policy" class="main_page_link">Политику конфиденциальности</a>
+        </div>
+    </div>
+</div>
+<script>
+    var csrfToken = 'token';
+    var promolink = "promolink";
+    var promoterId = "id";
+    var isGirlLanding = false;
+    var isAoc = false;
+    var msisdn = 79999999999;
+</script>
+<script src="js/main.js"></script>
+</body>
+</html>

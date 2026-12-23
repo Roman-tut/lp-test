@@ -74,7 +74,7 @@ svg{display:block}
 .hd{height:42px}
 .mn,.card{display:none}
 .player{flex:1 1 auto;height:auto;min-height:0}
-.mid{left:10%;right:10%;top:auto;bottom:8px;height:calc((100% - 20px)*.8);max-height:24.9svh}
+.mid{left:10%;right:10%;top:auto;bottom:8px;height:calc((100% - 20px)*.8);max-height:19.9svh}
 .cta{height:100%}
 }
 .legal p{margin:0}

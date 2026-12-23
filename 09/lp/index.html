@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Портал для взрослых</title>
+    <link rel="icon" type="image/png" href="assets/images/favicon.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=none">
+    <meta http-equiv="X-UA-Compatible" content="IE=7">
+    <meta name="author" content="marazmen">
+    <link rel="preload" as="image" href="assets/images/player.jpg">
+    <link rel="stylesheet" href="styles/app.css">
+    <script src="https://cdn.jsdelivr.net/npm/vue@2"></script>
+    <script src="https://cdn.jsdelivr.net/npm/v-mask/dist/v-mask.min.js"></script>
+</head>
+<body class=""> <!--agree | loader | close-->
+<div id="app">
+    <div class="wrapper">
+        <div class="header">
+            <div class="menu"></div>
+            <div class="logo">Эротический портал MyMood</div>
+            <div class="user">18+</div>
+        </div>
+        <div class="tags">
+            <div class="tag b">Горячее</div>
+            <div class="tag r">Новое</div>
+            <div class="tag">Лучшее</div>
+            <div class="tag">Топ</div>
+        </div>
+
+        <div class="middle-box">
+            <div class="player">
+                <div class="loading">
+                    <span class="loaderItem"></span>
+                </div>
+                <div class="btn-box" v-show="!ageConfirm">
+                    <button class="btn" @click="toggleView" v-show="!ageConfirm">
+                        <span class="btn-text1">Мне есть 18 лет</span>
+                    </button>
+                    <div class="price">
+                        <span class="price-bg">Стоимость 30₽/сутки со счета билайн</span>
+                    </div>
+                </div>
+                <div id="finalize" class="btn-box" v-if="ageConfirm" v-cloak>
+                    <a class="btn" href="#" ref="offerLink" aria-describedby="offer-price offer-terms">
+                        <span class="btn-text">Смотреть</span>
+                        <span class="icon">
+                  <div class="play-button">
+                    <div class="triangle"></div>
+                  </div>
+                </span>
+                    </a>
+                    <div class="price" id="offer-price">
+                        <span class="price-bg">Стоимость 30₽/сутки со счета билайн</span>
+                    </div>
+                </div>
+                <div class="player-bar"></div>
+            </div>
+
+            <div class="meta"><img src="assets/images/meta.jpg" alt=""></div>
+            <div class="meta banner"><img src="assets/images/banner.jpg" alt=""></div>
+
+            <div class="related cla">
+                <img src="assets/images/rel-1.jpg" alt="">
+                <img src="assets/images/rel-2.jpg" alt="">
+            </div>
+        </div>
+
+        <footer class="footer footer__default">
+            <div class="container footer__container">
+                <p class="footer__text">
+                    Доступ к сервису от 18 лет, нажатием на кнопку ”подтверждаю” вы подтверждаете свое совершеннолетие
+                </p>
+            </div>
+        </footer>
+        <div class="footer" id="offer-terms">
+            Оплата списывается с основного лицевого счета (баланса) мобильного телефона. Если у вас подключена услуга
+            «Отдельный лицевой счёт для оплаты услуг провайдеров», то оплата за сервисы контент-провайдеров списывается с
+            отдельного лицевого счёта (баланса) мобильного телефона». Отключить подписку вы сможете бесплатно в любой
+            момент. Нажимая кнопку Смотреть вы подписываетесь на сервис MyMood, принимаете
+            <a class="main_page_link" href="https://mymood.art/eula">Пользовательское соглашение</a> и
+            <a class="main_page_link" href="http://mymood.fun/privacy-policy">Политику конфиденциальности</a>
+        </div>
+    </div>
+</div>
+<script src="js/main.js"></script>
+<script>
+    function goBack() {
+        history.go(-1);
+    }
+</script>
+</body>
+</html>
