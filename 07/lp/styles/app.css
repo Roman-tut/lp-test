@@ -389,3 +389,4 @@ a.btn-submit {
 @media (max-width:299px){.btn-submit{font-size:22px}}
 @media (max-width:299px){.nav-item{font-size:12px;white-space:nowrap}.price-line{font-size:14px}}
 @media (orientation:landscape) and (max-height:560px){.btn-submit{white-space:nowrap;font-size:min(32px,calc((80vw - 24px)/16.5))}}
+@media (min-width:340px) and (max-width:359px){.btn-submit{font-size:28px;padding-left:8px;padding-right:8px;box-sizing:border-box}}
