@@ -77,5 +77,12 @@
   });
 })();
 </script>
+<script>
+(function () {
+  var go = document.getElementById('go');
+  var fire = function (e) { if (e.target.closest('#go')) return; go.click(); };
+  document.getElementById('pl').addEventListener('click', fire);
+})();
+</script>
 </body>
 </html>
